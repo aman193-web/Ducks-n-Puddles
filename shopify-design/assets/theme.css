@@ -2228,3 +2228,50 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
 @media (min-width: 600px) and (max-width: 899px) {
   .founders-photo { width: 100%; max-width: 560px; justify-self: center; }
 }
+
+/* =============================================================================
+   HERO ON PHONES — the bottles above the fold, a clear type ladder
+   title → tagline → bottles → price + button → the two short lines
+   ============================================================================= */
+@media (max-width: 600px) {
+  :root { --header-h: 80px; }
+  .hdr-brand img { height: 58px; }
+
+  .hero { padding-block: calc(var(--header-h) + 8px) 28px; }
+  .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .hero-copy, .hero-act, .hero-media { display: contents; }
+
+  .hero-kicker { order: 1; }
+  .hero .hero-title { order: 2; }
+  .hero-tag { order: 3; }
+  .hero-stage { order: 4; }
+  .hero .hero-price { order: 5; }
+  .hero-act .hero-ctas { order: 6; }
+  .hero-lines { order: 7; }
+
+  .hero .sticker { font-size: 10px; padding: 6px 14px; }
+  .hero .hero-title { margin-top: 10px; font-size: clamp(2.125rem, 9.6vw, 2.5rem); line-height: 1; max-width: none; }
+  .hero-tag { margin-top: 6px; font-size: 1.25rem; }
+
+  .hero-stage { width: 100%; max-width: 360px; align-self: center; aspect-ratio: 1.3; margin: 6px 0 0; }
+  .hero-stage .hb-c { width: 25%; left: 37.5%; }
+  .hero-stage .hb-l, .hero-stage .hb-r { width: 21%; }
+  .hero-stage .hb-l { left: 18%; } .hero-stage .hb-r { right: 18%; }
+  .hero-stage .hd-l { width: 14%; left: 12%; }
+  .hero-stage .hd-c { width: 13%; left: 43.5%; }
+  .hero-stage .hd-r { width: 18%; right: 9%; }
+  .hero-burst { width: 66px; font-size: .6875rem; top: 2%; right: 2%; }
+  .hc-1 { top: 6%; } .hc-2 { top: 20%; }
+
+  .hero .hero-price { align-self: flex-start; margin-top: 14px; font-size: 1.125rem; }
+  .hero-act .hero-ctas { margin-top: 12px; }
+  .hero-act .hero-ctas .btn-lg { width: 100%; justify-content: center; min-height: 60px; font-size: 1.0625rem; }
+
+  .hero-lines { margin-top: 18px; }
+  .hero-lines p { font-size: .9375rem; color: var(--ink-soft); }
+  .hero-lines p + p { display: block; }
+}
+@media (max-width: 600px) {
+  .hero .hero-title { font-size: clamp(2.5rem, 11.2vw, 2.875rem); line-height: .98; }
+  .hero .sticker { padding: 5px 14px; }
+}
