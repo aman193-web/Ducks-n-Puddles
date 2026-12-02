@@ -2122,3 +2122,7 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
   33.3% { background: var(--chichi-soft); }
   66.6% { background: var(--goosey-soft); }
 }
+/* Quack Pack: picture and copy sit together in the middle of the box. */
+@media (min-width: 860px) {
+  .qpack { grid-template-columns: minmax(0, 480px) max-content; justify-content: center; }
+}
