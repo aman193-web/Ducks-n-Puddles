@@ -2148,3 +2148,21 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
 .hb-c { bottom: 15%; }
 .hd { bottom: 3%; }
 @media (max-width: 959px) { .hero-stage { margin-bottom: 0; } }
+
+/* ---- Duck Finder: every duck drawn to the same height ------------------------ */
+.finder-art { width: auto; max-width: 100%; height: clamp(200px, 21vw, 290px); object-fit: contain; }
+[data-finder][data-duck] .finder-art { scale: 1; }
+@media (max-width: 760px) { .finder-art { height: 180px; } }
+
+/* ---- hero call to action: price as a highlighted line, then the buttons ----- */
+.hero-act { gap: 18px; }
+.hero .hero-price {
+  rotate: 0deg; padding: 0; background: none; border-radius: 0;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.2;
+}
+.hero .hero-price {
+  background: linear-gradient(transparent 58%, var(--sun-soft) 58%, var(--sun-soft) 92%, transparent 92%);
+  padding-inline: 4px; margin-left: -4px;
+}
+.hero-act .hero-ctas { gap: 26px; }
+[data-finder][data-duck="goosey"] .finder-art { scale: 1.32; transform-origin: 50% 60%; }
