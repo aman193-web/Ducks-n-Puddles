@@ -2343,6 +2343,12 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
   .hero .hero-title { font-size: clamp(2.5rem, 11.2vw, 2.875rem); line-height: .98; }
   .hero .sticker { padding: 5px 14px; }
 }
+/* Duck Finder on phones: one fixed picture height for all three ducks */
+@media (max-width: 760px) {
+  .finder-art { height: 200px; width: auto; max-width: none; justify-self: center; margin-block: 4px 8px; }
+  [data-finder][data-duck="goosey"] .finder-art { scale: 1.22; transform-origin: 50% 85%; }
+}
+@media (max-width: 760px) { [data-finder][data-duck="goosey"] .finder-art { scale: 1; } }
 </style>
 </head>
 <body>
