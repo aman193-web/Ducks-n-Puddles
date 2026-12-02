@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Edu+QLD+Beginner:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/Bangbang-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/theme.css?v=24">
+  <link rel="stylesheet" href="assets/theme.css?v=23">
 </head>
 <body>
 <!-- icon sprite (Phosphor, regular) — snippets/icon-*.liquid in the theme -->
@@ -266,7 +266,7 @@
         <p class="hand shop-ask">Which one is theirs?</p>
       </div>
 
-      <div class="grid grid-3 grid-4">
+      <div class="grid grid-3">
         <article class="pcard pcard-duck" id="p-vincey">
           <a class="pcard-media" href="reserve.html?duck=vincey" style="--field:var(--vincey-field);--soft:var(--vincey-soft)" aria-label="Reserve Vincey">
             <span class="puddle"></span>
@@ -305,20 +305,22 @@
             <a class="btn btn-sm btn-block" href="reserve.html?duck=goosey" style="--bg:var(--goosey-soft)"><span>Reserve Goosey</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
           </div>
         </article>
-        <article class="pcard pcard-duck pcard-pack" id="p-trio">
-          <a class="pcard-media" href="reserve.html?duck=trio" style="--field:#FFF1C9;--soft:var(--goosey-soft)" aria-label="Reserve the Quack Pack">
-            <span class="burst pack-burst" aria-hidden="true">All 3!</span>
-            <span class="puddle"></span>
-            <img class="pack-art" src="assets/img/trio-1046.webp" alt="All three bottles together: Vincey, Chi Chi and Goosey" width="1046" height="696" loading="lazy">
-          </a>
-          <div class="pcard-body">
-            <h3 class="pcard-name"><a href="reserve.html?duck=trio">The Original Quack Pack</a></h3>
-            <p class="pcard-core">Can’t choose just one?</p>
-            <a class="btn btn-sm btn-block" href="reserve.html?duck=trio" style="--bg:var(--sun)" data-tbc="Quack Pack bundle — offer and price not confirmed"><span>Reserve the Quack Pack</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
-          </div>
-        </article>
       </div>
 
+      <!-- THE ORIGINAL QUACK PACK — the bundle, as a band of its own -->
+      <div class="qpack" id="p-trio">
+        <div class="qpack-art">
+          <span class="burst qpack-burst" aria-hidden="true">All 3!</span>
+          <span class="puddle"></span>
+          <img src="assets/img/trio-1046.webp" alt="All three bottles together: Vincey, Chi Chi and Goosey" width="1046" height="696" loading="lazy">
+        </div>
+        <div class="qpack-copy">
+          <span class="sticker" style="--bg:var(--paper)">The Original Quack Pack</span>
+          <h3 class="d d-lg">Can’t choose just one?</h3>
+          <p class="lead">Bring the whole squad home!</p>
+          <a class="btn" href="reserve.html?duck=trio" style="--bg:var(--sun)" data-tbc="Quack Pack bundle — offer and price not confirmed"><span>Reserve the Quack Pack</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
     </div>
   </section>
 
