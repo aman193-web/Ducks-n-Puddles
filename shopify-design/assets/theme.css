@@ -2142,3 +2142,9 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
 @media (max-width: 959px) { .hero-stage { margin-bottom: 6%; } }
 .hd-l { width: 16%; left: 10%; }
 .hd-r { width: 20.7%; right: 7%; }
+/* the whole pond scene sits a little higher, centred in the stage */
+.hero-pond { bottom: 7%; }
+.hb, .hb-l, .hb-r { bottom: 16%; }
+.hb-c { bottom: 15%; }
+.hd { bottom: 3%; }
+@media (max-width: 959px) { .hero-stage { margin-bottom: 0; } }
