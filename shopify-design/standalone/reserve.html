@@ -2359,6 +2359,52 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
 @media (max-width: 600px) and (min-height: 800px) {
   .hero-stage { max-width: 420px; aspect-ratio: 1.12; }
 }
+
+/* =============================================================================
+   RESERVE YOUR DUCK — compact: the three ducks and the Quack Pack side by side
+   4 across on desktop, 2 × 2 on tablets and phones (no swipe rail).
+   ============================================================================= */
+.shop { padding-block: clamp(56px, 6vw, 88px); }
+.shop .sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); overflow: visible; }
+.grid-4 > .pcard { flex: none; }
+.grid-4 .pcard-duck .pcard-media { aspect-ratio: 1; }
+.grid-4 .pcard-duck .pcard-name { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.05; }
+.grid-4 .pcard-duck .pcard-core { font-size: clamp(1rem, 1.3vw, 1.1875rem); margin-bottom: 12px; }
+.grid-4 .pcard-duck .pcard-body { padding-top: 12px; }
+
+/* the Quack Pack card: the three bottles, a burst, the same frame */
+.pcard-pack .pack-art { position: absolute; z-index: 2; left: 50%; bottom: 13%; width: 90%; height: auto; translate: -50% 0; transition: transform .55s var(--spring); }
+.pcard-pack:hover .pack-art { transform: translateY(-4px) scale(1.03); }
+.pcard-pack .puddle { width: 84%; }
+.pack-burst { position: absolute; z-index: 3; top: 10px; right: 10px; width: 58px; font-size: 11px; --bg: var(--chichi-soft); }
+.pcard-pack .pcard-name { text-wrap: balance; }
+.pcard-pack .btn-sm { --bg: var(--sun); }
+
+@media (max-width: 1023px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .grid-4 { display: grid; margin-inline: 0; padding: 0; gap: 12px; }
+  .grid-4 > .pcard { flex: none; }
+  .grid-4 .pcard-duck { padding: 6px 6px 12px; border-radius: 22px; }
+  .grid-4 .pcard-duck .pcard-media { border-radius: 16px; }
+  .grid-4 .pcard-duck .pcard-body { padding: 8px 4px 0; gap: 2px; }
+  .grid-4 .pcard-duck .pcard-name { font-size: 1.375rem; }
+  .grid-4 .pcard-pack .pcard-name { font-size: 1.125rem; }
+  .grid-4 .pcard-duck .pcard-core { font-size: .875rem; margin-bottom: 8px; }
+  .grid-4 .pcard-duck .pcard-body .btn-sm {
+    min-height: 42px; padding: 6px 8px; font-size: .8125rem; justify-content: center;
+    white-space: normal; text-align: center; line-height: 1.15;
+  }
+  .grid-4 .pcard-duck .pcard-body .btn-sm .btn-badge { display: none; }
+  .pack-burst { width: 44px; font-size: 9px; top: 6px; right: 6px; }
+}
+@media (min-width: 761px) {
+  .grid-4 .pcard-pack .pcard-body .btn-sm { font-size: .8438rem; padding-left: 12px; padding-right: 48px; letter-spacing: -.01em; }
+  .grid-4 .pcard-pack .pcard-body .btn-sm .btn-badge { width: 32px; height: 32px; right: 5px; }
+}
+@media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; margin-inline: auto; } }
 </style>
 </head>
 <body>
