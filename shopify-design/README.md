@@ -37,21 +37,23 @@ The tokens come straight from the main site's `styles/tokens.css`: the same pale
 
 ## Homepage sections → Shopify
 
-The header and footer are the main site's own (`components/SiteHeader.tsx`, `components/SiteFooter.tsx`), with the same links, so moving between ducksnpuddles.com and the shop feels like one site. The only Shopify changes: the call to action is "Reserve for $1", a cart sits beside it, and the footer's links point at the shop where the shop has that page.
+**Reworked to the client's pre-launch landing page feedback (Dec 2026).** The page has one job — reserving a duck for $1 — so it is simpler and the products, characters and photos carry it. The header is short (Meet the Ducks · Meet the Puddle · How It Works · Our Story · **Reserve Your Duck**), with no Blog, Store, cart or duck dropdown, and phones get a sticky Reserve bar once the hero's button scrolls away. The footer is minimal: tagline, socials, email and one row of links.
 
-| Section | Shopify implementation |
-|---|---|
-| Header + menu sheet | `header`, `main-menu` (The Ducks dropdown, Features, Our Story, Blog, Store) |
-| Hero + shop by duck | custom `hero-split` (blocks: eyebrow, heading, text, button, duck avatars) |
-| Product grid with filter pills | `featured-collection` on `all`, tabs from product type, `card-product` snippet |
-| Reserve band | custom `reserve-promo` (three step blocks + image) |
-| Duck finder | custom `duck-finder`, one block per duck (the client's character copy) |
-| Meet the Puddle + features | `image-with-text` + `multicolumn` |
-| In the wild gallery | custom `scrapbook-gallery` (photo / video blocks), same as the main site |
-| FAQ | `collapsible-content` |
-| Footer | `footer`, three menus + Settings → Policies |
+| Order | Section | Shopify implementation |
+|---|---|---|
+| 1 | Hero — the client's wording, the three production bottles with the character art | custom `hero-split` |
+| 2 | How It Works — "Big Adventures Start with $1." three steps | custom `steps` (three blocks) |
+| 3 | The Water Bottle + Meet the Puddle — the 2-in-1 loop (on → off → snacks), a real photo, six feature icons | custom `product-2in1` (`<loop-steps>`) + `multicolumn` |
+| 4 | Reserve Your Ducks — three character cards (no filters, no "9 oz", no role subtitles) + The Original Quack Pack | `featured-collection` without tabs, `card-product` + a bundle `image-with-text` |
+| 5 | Duck Finder — "Not Sure Which Duck Is Theirs?", one question | custom `duck-finder` |
+| 6 | Lifestyle photos — the client's newest shots first | custom `scrapbook-gallery` |
+| 7 | The First Flock — the invitation + benefits (placeholder) | custom `reserve-promo` |
+| 8 | From Our Family to Yours — founder video slot | `video` (poster: founders photo) |
+| 9 | FAQ — the client's ten questions | `collapsible-content` |
+| 10 | Final call to action | `rich-text` + button |
+| 11 | Email sign-up (secondary, tag `prelaunch-lead`) | `newsletter` |
 
-"Notify me" on coming-soon cards opens an email field inline, then saves it as a customer with the tag `notify:<product>`.
+**Photos:** the newest set (`life-*`, `puddle-off-photo`) is the client's December shoot. Like the October set, every frame shows the **sample** sleeve with the early green duck mark — usable for now, to be replaced once the production bottles are photographed.
 
 ## Reservation page
 
@@ -67,6 +69,17 @@ Buy box (gallery in the chosen duck's colour, duck picker, what the $1 gets you,
 - **Indexing:** if the client wants the page kept out of search, add `{% if template.suffix == 'reserve' %}<meta name="robots" content="noindex">{% endif %}` to `theme.liquid`. (Both prototype pages are noindex either way.)
 
 ## Open items: need client confirmation
+
+Added with the Dec 2026 feedback:
+
+- What the $1 reservation actually gets (benefits, launch offer, "founding-member surprise").
+- What "launch day" means — Kickstarter going live, the web store, or shipping — and how the $1 is handled with a pledge.
+- The founder video (and whether it lives here or on the confirmation page).
+- The Original Quack Pack offer and price; whether The Quack Pack book joins "Coming soon".
+- Product specs and claims (9 oz, insulated stainless steel, food-safe Puddle).
+- Photos of the production bottles, a snacks-in-the-Puddle photo, a sleeve-off demo clip.
+
+Carried over:
 
 These are also outlined on the pages themselves (orange button, bottom left).
 

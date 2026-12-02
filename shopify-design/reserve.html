@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Edu+QLD+Beginner:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/Bangbang-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/theme.css?v=6">
+  <link rel="stylesheet" href="assets/theme.css?v=7">
 </head>
 <body>
 <!-- icon sprite (Phosphor, regular) — snippets/icon-*.liquid in the theme -->
@@ -66,38 +66,26 @@
 
 <!-- ======================================================================
      HEADER  ·  sections/header.liquid
-     The main site's header, item for item (components/SiteHeader.tsx): the
-     logo mark, The Ducks with its three-bottle menu, Features, Our Story,
-     Blog and the Store capsule. Two Shopify changes only: the call to action
-     is "Reserve for $1" instead of "Get Early Access", and a cart sits before it.
+     Simplified for the pre-launch landing page (client feedback, Dec 2026):
+     the reservation is the page's one job, so the nav is just the page's own
+     sections plus a stand-out "Reserve Your Duck" button. No Blog, Store,
+     cart or duck dropdown here.
      ====================================================================== -->
 <header class="hdr">
   <div class="wrap hdr-bar">
-    <a class="hdr-brand" href="https://ducksnpuddles.com/" aria-label="Ducks ’n Puddles home">
+    <a class="hdr-brand" href="index.html" aria-label="Ducks ’n Puddles — reserve your duck">
       <img src="assets/img/logo-mark-240.webp" alt="" width="240" height="207">
     </a>
 
     <nav class="hdr-nav" aria-label="Primary">
-      <div class="drop">
-        <a href="https://ducksnpuddles.com/#ducks" aria-haspopup="true">
-          <span class="roll"><span>The Ducks</span></span>
-          <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </a>
-        <ul class="drop-menu">
-          <li><a href="reserve.html?duck=vincey" style="--duck:var(--vincey)"><span class="dot" aria-hidden="true"></span><span class="item"><span class="item-name">Vincey</span><span class="item-role">The Calm Companion</span></span></a></li>
-          <li><a href="reserve.html?duck=chi-chi" style="--duck:var(--chichi)"><span class="dot" aria-hidden="true"></span><span class="item"><span class="item-name">Chi Chi</span><span class="item-role">The Brave Spark</span></span></a></li>
-          <li><a href="reserve.html?duck=goosey" style="--duck:var(--goosey)"><span class="dot" aria-hidden="true"></span><span class="item"><span class="item-name">Goosey</span><span class="item-role">The Sunshine Friend</span></span></a></li>
-        </ul>
-      </div>
-      <a href="https://ducksnpuddles.com/#bottle"><span class="roll"><span>Features</span></span></a>
-      <a href="https://ducksnpuddles.com/#story"><span class="roll"><span>Our Story</span></span></a>
-      <a href="https://ducksnpuddles.com/blog"><span class="roll"><span>Blog</span></span></a>
-      <a class="store-link" href="index.html"><span class="roll"><span>Store</span></span><span class="note">Pre-launch</span></a>
+      <a href="index.html#ducks"><span class="roll"><span>Meet the Ducks</span></span></a>
+      <a href="index.html#puddle"><span class="roll"><span>Meet the Puddle</span></span></a>
+      <a href="index.html#how"><span class="roll"><span>How It Works</span></span></a>
+      <a href="index.html#story"><span class="roll"><span>Our Story</span></span></a>
     </nav>
 
     <div class="hdr-actions">
-      <a class="hdr-cart" href="#" aria-label="Cart, 0 items"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span class="cart-count" aria-hidden="true">0</span></a>
-      <span class="hdr-cta"><a class="btn btn-sm" href="reserve.html" style="--bg:var(--sun-soft)"><span>Reserve for $1</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a></span>
+      <span class="hdr-cta"><a class="btn btn-sm hdr-reserve" href="#buy" style="--bg:var(--sun)"><span>Reserve Your Duck</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a></span>
       <button class="menu-pill" type="button" data-drawer-open aria-expanded="false" aria-controls="mobile-menu">
         <span class="vh">Open menu</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4.5 8.5h15M4.5 15.5h15"/></svg>
@@ -106,7 +94,7 @@
   </div>
 </header>
 
-<!-- the main site's full-screen menu sheet (components/MobileMenu.tsx) -->
+<!-- the menu sheet, with the same four links and the reserve button -->
 <div class="sheet" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet-top">
     <button class="sheet-close" type="button" data-drawer-close>
@@ -115,19 +103,13 @@
     </button>
   </div>
   <nav class="sheet-links" aria-label="Primary">
-    <a href="https://ducksnpuddles.com/#ducks"><span>The Ducks</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    <div class="sheet-ducks">
-      <a href="reserve.html?duck=vincey" style="--duck:var(--vincey)">Vincey</a>
-      <a href="reserve.html?duck=chi-chi" style="--duck:var(--chichi)">Chi Chi</a>
-      <a href="reserve.html?duck=goosey" style="--duck:var(--goosey)">Goosey</a>
-    </div>
-    <a href="https://ducksnpuddles.com/#bottle"><span>Features</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    <a href="https://ducksnpuddles.com/#story"><span>Our Story</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    <a href="https://ducksnpuddles.com/blog"><span>Blog</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    <a href="index.html"><span>Store <em class="sheet-note">Pre-launch</em></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a href="index.html#ducks" data-drawer-close><span>Meet the Ducks</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a href="index.html#puddle" data-drawer-close><span>Meet the Puddle</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a href="index.html#how" data-drawer-close><span>How It Works</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a href="index.html#story" data-drawer-close><span>Our Story</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </nav>
   <div class="sheet-foot">
-    <a class="btn btn-block" href="reserve.html" style="--bg:var(--sun-soft)"><span>Reserve for $1</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+    <a class="btn btn-block" href="#buy" style="--bg:var(--sun)"><span>Reserve Your Duck</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
   </div>
 </div>
 
@@ -139,9 +121,9 @@
        preference (Vincey / Chi Chi / Goosey / All three), so the choice lands
        on the order without an app.
        ==================================================================== -->
-  <section class="rsv" aria-labelledby="rsv-title">
+  <section class="rsv" id="buy" aria-labelledby="rsv-title">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Shop</a><span aria-hidden="true">/</span><span aria-current="page">Reserve for $1</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Ducks ’n Puddles</a><span aria-hidden="true">/</span><span aria-current="page">Reserve for $1</span></nav>
 
       <div class="rsv-grid">
         <!-- gallery -->
@@ -153,7 +135,7 @@
               <span class="puddle" data-single></span>
               <img class="peek" data-single data-img="peek" src="assets/img/vincey-peeking-320.webp" alt="">
               <img class="bottle" data-single data-img="front" src="assets/img/vincey-621.webp" alt="The Vincey bottle, front" width="621" height="1393">
-              <img class="wide" data-multi hidden src="assets/img/trio-peek-1365.webp" alt="All three bottles, with each duck peeking out from behind its own bottle">
+              <img class="wide" data-multi hidden src="assets/img/trio-1046.webp" alt="The Original Quack Pack: the Vincey, Chi Chi and Goosey bottles together">
             </div>
             <div class="stage-slide" role="group" aria-label="2 of 4">
               <span class="puddle" data-single></span>
@@ -178,7 +160,7 @@
           <div class="thumbs">
             <button type="button" data-thumb aria-label="Front" aria-current="true">
               <img data-single data-img="front" src="assets/img/vincey-621.webp" alt="">
-              <img data-multi hidden class="cover" src="assets/img/trio-peek-1365.webp" alt="" style="object-fit:contain;padding:8%">
+              <img data-multi hidden class="cover" src="assets/img/trio-walk-560.webp" alt="" style="object-fit:contain;padding:12%">
             </button>
             <button type="button" data-thumb aria-label="Back">
               <img data-single data-img="back" src="assets/img/vincey-back-621.webp" alt="" loading="lazy">
@@ -231,7 +213,7 @@
               </label>
             </div>
             <div class="dpick-alt" role="radiogroup" aria-label="Other options">
-              <label><input type="radio" name="duck" value="trio"><span><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>All three</span></label>
+              <label><input type="radio" name="duck" value="trio"><span><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Quack Pack</span></label>
             </div>
           </div>
 
@@ -364,7 +346,7 @@
         </details>
         <details>
           <summary>Can I reserve more than one duck?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="ans"><p data-tbc="Limit per customer / multiple reservations">Yes. Choose “All three”, or reserve once for each duck you’d like.</p></div>
+          <div class="ans"><p data-tbc="Limit per customer / multiple reservations">Yes — reserve each duck you’d like, or the whole Original Quack Pack.</p></div>
         </details>
         <details>
           <summary>When will my bottle arrive?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
@@ -428,36 +410,12 @@
         <a class="ftr-email" href="mailto:team@ducksnpuddles.com">team@ducksnpuddles.com</a>
       </div>
 
-      <nav class="ftr-cols" aria-label="Footer">
-        <div>
-          <h2 class="ftr-colh">Explore</h2>
-          <ul class="ftr-links">
-            <li><a href="index.html">Shop All</a></li>
-            <li><a href="reserve.html">Reserve for $1</a></li>
-            <li><a href="https://ducksnpuddles.com/#ducks">Meet the Ducks</a></li>
-            <li><a href="https://ducksnpuddles.com/#story">Our Story</a></li>
-            <li><a href="https://ducksnpuddles.com/#foundation">The Foundation</a></li>
-            <li><a href="https://ducksnpuddles.com/blog">The Blog</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="ftr-colh">The Ducks</h2>
-          <ul class="ftr-links">
-            <li><a href="reserve.html?duck=vincey">Vincey</a></li>
-            <li><a href="reserve.html?duck=chi-chi">Chi Chi</a></li>
-            <li><a href="reserve.html?duck=goosey">Goosey</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="ftr-colh">Help</h2>
-          <ul class="ftr-links">
-            <li><a href="#faq">FAQs</a></li>
-            <li><a href="https://ducksnpuddles.com/contact">Contact Us</a></li>
-            <li><a href="#" data-tbc="Refund policy — must cover the $1 reservation">Refund Policy</a></li>
-            <li><a href="https://ducksnpuddles.com/privacy">Privacy Policy</a></li>
-            <li><a href="https://ducksnpuddles.com/terms">Terms of Service</a></li>
-          </ul>
-        </div>
+      <nav class="ftr-mini" aria-label="Footer">
+        <a href="#faq">FAQs</a>
+        <a href="https://ducksnpuddles.com/contact">Contact Us</a>
+        <a href="#" data-tbc="Refund policy — must cover the $1 reservation">Refund Policy</a>
+        <a href="https://ducksnpuddles.com/privacy">Privacy Policy</a>
+        <a href="https://ducksnpuddles.com/terms">Terms of Service</a>
       </nav>
     </div>
 
@@ -496,6 +454,6 @@
   <button type="button" aria-label="Dismiss"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
 </div>
 
-<script src="assets/theme.js?v=6" defer></script>
+<script src="assets/theme.js?v=7" defer></script>
 </body>
 </html>

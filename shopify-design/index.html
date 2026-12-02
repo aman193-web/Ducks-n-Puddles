@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shop the Ducks | Ducks ’n Puddles</title>
-  <meta name="description" content="Shop Vincey, Chi Chi and Goosey — 9 oz insulated duck water bottles, each with a removable silicone Puddle. Reserve yours for $1 before launch.">
+  <title>Reserve Your Duck | Ducks ’n Puddles</title>
+  <meta name="description" content="Their new favorite water bottle. Three lovable ducks, each a water bottle and a little friend in one. Reserve yours for just $1.">
   <!-- Design prototype: keep it out of search. In Shopify this tag is not needed on the homepage. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#10264A">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Edu+QLD+Beginner:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/Bangbang-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/theme.css?v=6">
+  <link rel="stylesheet" href="assets/theme.css?v=7">
 </head>
 <body>
 <!-- icon sprite (Phosphor, regular) — snippets/icon-*.liquid in the theme -->
@@ -66,38 +66,26 @@
 
 <!-- ======================================================================
      HEADER  ·  sections/header.liquid
-     The main site's header, item for item (components/SiteHeader.tsx): the
-     logo mark, The Ducks with its three-bottle menu, Features, Our Story,
-     Blog and the Store capsule. Two Shopify changes only: the call to action
-     is "Reserve for $1" instead of "Get Early Access", and a cart sits before it.
+     Simplified for the pre-launch landing page (client feedback, Dec 2026):
+     the reservation is the page's one job, so the nav is just the page's own
+     sections plus a stand-out "Reserve Your Duck" button. No Blog, Store,
+     cart or duck dropdown here.
      ====================================================================== -->
 <header class="hdr">
   <div class="wrap hdr-bar">
-    <a class="hdr-brand" href="https://ducksnpuddles.com/" aria-label="Ducks ’n Puddles home">
+    <a class="hdr-brand" href="#main" aria-label="Ducks ’n Puddles — back to top">
       <img src="assets/img/logo-mark-240.webp" alt="" width="240" height="207">
     </a>
 
     <nav class="hdr-nav" aria-label="Primary">
-      <div class="drop">
-        <a href="https://ducksnpuddles.com/#ducks" aria-haspopup="true">
-          <span class="roll"><span>The Ducks</span></span>
-          <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </a>
-        <ul class="drop-menu">
-          <li><a href="reserve.html?duck=vincey" style="--duck:var(--vincey)"><span class="dot" aria-hidden="true"></span><span class="item"><span class="item-name">Vincey</span><span class="item-role">The Calm Companion</span></span></a></li>
-          <li><a href="reserve.html?duck=chi-chi" style="--duck:var(--chichi)"><span class="dot" aria-hidden="true"></span><span class="item"><span class="item-name">Chi Chi</span><span class="item-role">The Brave Spark</span></span></a></li>
-          <li><a href="reserve.html?duck=goosey" style="--duck:var(--goosey)"><span class="dot" aria-hidden="true"></span><span class="item"><span class="item-name">Goosey</span><span class="item-role">The Sunshine Friend</span></span></a></li>
-        </ul>
-      </div>
-      <a href="https://ducksnpuddles.com/#bottle"><span class="roll"><span>Features</span></span></a>
-      <a href="https://ducksnpuddles.com/#story"><span class="roll"><span>Our Story</span></span></a>
-      <a href="https://ducksnpuddles.com/blog"><span class="roll"><span>Blog</span></span></a>
-      <a class="store-link" href="index.html" aria-current="page"><span class="roll"><span>Store</span></span><span class="note">Pre-launch</span></a>
+      <a href="#ducks"><span class="roll"><span>Meet the Ducks</span></span></a>
+      <a href="#puddle"><span class="roll"><span>Meet the Puddle</span></span></a>
+      <a href="#how"><span class="roll"><span>How It Works</span></span></a>
+      <a href="#story"><span class="roll"><span>Our Story</span></span></a>
     </nav>
 
     <div class="hdr-actions">
-      <a class="hdr-cart" href="#" aria-label="Cart, 0 items"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span class="cart-count" aria-hidden="true">0</span></a>
-      <span class="hdr-cta"><a class="btn btn-sm" href="reserve.html" style="--bg:var(--sun-soft)"><span>Reserve for $1</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a></span>
+      <span class="hdr-cta"><a class="btn btn-sm hdr-reserve" href="reserve.html" style="--bg:var(--sun)"><span>Reserve Your Duck</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a></span>
       <button class="menu-pill" type="button" data-drawer-open aria-expanded="false" aria-controls="mobile-menu">
         <span class="vh">Open menu</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4.5 8.5h15M4.5 15.5h15"/></svg>
@@ -106,7 +94,7 @@
   </div>
 </header>
 
-<!-- the main site's full-screen menu sheet (components/MobileMenu.tsx) -->
+<!-- the menu sheet, with the same four links and the reserve button -->
 <div class="sheet" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="sheet-top">
     <button class="sheet-close" type="button" data-drawer-close>
@@ -115,19 +103,13 @@
     </button>
   </div>
   <nav class="sheet-links" aria-label="Primary">
-    <a href="https://ducksnpuddles.com/#ducks"><span>The Ducks</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    <div class="sheet-ducks">
-      <a href="reserve.html?duck=vincey" style="--duck:var(--vincey)">Vincey</a>
-      <a href="reserve.html?duck=chi-chi" style="--duck:var(--chichi)">Chi Chi</a>
-      <a href="reserve.html?duck=goosey" style="--duck:var(--goosey)">Goosey</a>
-    </div>
-    <a href="https://ducksnpuddles.com/#bottle"><span>Features</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    <a href="https://ducksnpuddles.com/#story"><span>Our Story</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    <a href="https://ducksnpuddles.com/blog"><span>Blog</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-    <a href="index.html"><span>Store <em class="sheet-note">Pre-launch</em></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a href="#ducks" data-drawer-close><span>Meet the Ducks</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a href="#puddle" data-drawer-close><span>Meet the Puddle</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a href="#how" data-drawer-close><span>How It Works</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <a href="#story" data-drawer-close><span>Our Story</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
   </nav>
   <div class="sheet-foot">
-    <a class="btn btn-block" href="reserve.html" style="--bg:var(--sun-soft)"><span>Reserve for $1</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+    <a class="btn btn-block" href="reserve.html" style="--bg:var(--sun)"><span>Reserve Your Duck</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
   </div>
 </div>
 
@@ -135,31 +117,36 @@
 
   <!-- ====================================================================
        HERO  ·  custom section "hero-split"
-       blocks: eyebrow, heading, text, button, shop-by-duck
+       The client's wording (Dec 2026 feedback), in short lines. The picture
+       is the three PRODUCTION bottles (the product renders) with the
+       official character art, in place of the composed trio that read as
+       AI-generated. Products are the focal point.
        ==================================================================== -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="sticker">The first collection</span>
-        <h1 id="hero-title" class="d d-hero hero-title">Pick their duck.</h1>
-        <p class="lead">Three duck water bottles, three big personalities — and every one comes with its own removable silicone Puddle. Reserve yours for $1 before we launch.</p>
-        <div class="hero-ctas">
-                    <a class="btn" href="reserve.html"><span>Reserve for $1</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+        <h1 id="hero-title" class="d d-hero hero-title">Their New Favorite Water Bottle.</h1>
+        <p class="hand hero-tag">A Friend for Every Adventure.</p>
+        <div class="hero-lines">
+          <p>Three lovable ducks. Three big personalities.</p>
+          <p>A water bottle and a little friend, all in one.</p>
         </div>
-        <div class="shop-by">
-          <span class="mono">Shop by duck</span>
-          <ul>
-            <li><a href="#p-vincey"><span class="avatar" style="--bg:var(--vincey-soft)"><img src="assets/img/vincey-idle-420.webp" alt=""></span>Vincey</a></li>
-            <li><a href="#p-chi-chi"><span class="avatar" style="--bg:var(--chichi-soft)"><img src="assets/img/chichi-idle-420.webp" alt=""></span>Chi Chi</a></li>
-            <li><a href="#p-goosey"><span class="avatar" style="--bg:var(--goosey-soft)"><img src="assets/img/goosey-idle-420.webp" alt=""></span>Goosey</a></li>
-            <li><a href="#p-trio"><span class="avatar" style="--bg:var(--sun-soft)"><img src="assets/img/trio-walk-560.webp" alt=""></span>All three</a></li>
-          </ul>
+        <p class="hero-price">Reserve yours for just $1.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-lg" href="reserve.html" style="--bg:var(--sun)" data-sticky-anchor><span>Reserve Your Duck</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
         </div>
       </div>
 
       <div class="hero-media">
-        <div class="hero-panel squircle">
-          <img src="assets/img/trio-peek-1365.webp" alt="The Vincey, Chi Chi and Goosey bottles side by side, with each duck peeking out from behind its own bottle" width="1365" height="1058" fetchpriority="high">
+        <div class="hero-stage" aria-label="The Vincey, Chi Chi and Goosey bottles with their three ducks" role="img">
+          <span class="hero-sun" aria-hidden="true"></span>
+          <span class="hero-pond" aria-hidden="true"></span>
+          <img class="hb hb-l" src="assets/img/vincey-621.webp" alt="" width="621" height="1393">
+          <img class="hb hb-c" src="assets/img/chichi-621.webp" alt="" width="621" height="1393" fetchpriority="high">
+          <img class="hb hb-r" src="assets/img/goosey-621.webp" alt="" width="621" height="1393">
+          <img class="hd hd-l" src="assets/img/vincey-wink-520.webp" alt="">
+          <img class="hd hd-r" src="assets/img/goosey-cheer-600.webp" alt="">
         </div>
       </div>
     </div>
@@ -167,214 +154,172 @@
   </section>
 
   <!-- ====================================================================
-       PRODUCT GRID  ·  sections/featured-collection.liquid
-       collection: "all" · tabs block filters by product type
-       cards: snippets/card-product.liquid
+       HOW IT WORKS  ·  custom section "steps" (three blocks)
+       Directly under the hero, so a visitor knows what $1 means before they
+       meet the ducks. The client's wording; steps 2 and 3 depend on the
+       benefits and launch process they are still settling.
        ==================================================================== -->
-  <section class="section shop" id="shop" aria-labelledby="shop-title">
+  <section class="section how" id="how" aria-labelledby="how-title">
     <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <span class="sticker" style="--bg:var(--sun-soft)">The shop</span>
-          <h2 id="shop-title" class="d d-xl">Shop the ducks.</h2>
-        </div>
-        <p class="lead">Every bottle comes with its own removable silicone Puddle. Reserve yours today for $1 and get first pick on launch day.</p>
+      <div class="sec-head center">
+        <span class="sticker" style="--bg:var(--sun-soft)">How it works</span>
+        <h2 id="how-title" class="d d-xl">Big Adventures Start with $1.</h2>
+      </div>
+      <ol class="how-steps">
+        <li class="how-step" style="--st:var(--vincey-soft)">
+          <span class="how-num">1</span>
+          <span class="how-art how-ducks" aria-hidden="true">
+            <img src="assets/img/vincey-idle-420.webp" alt=""><img src="assets/img/chichi-idle-420.webp" alt=""><img src="assets/img/goosey-idle-420.webp" alt="">
+          </span>
+          <h3 class="how-t">Pick Your Duck</h3>
+          <p>Choose their new little friend and reserve it for $1.</p>
+        </li>
+        <li class="how-step" style="--st:var(--chichi-soft)">
+          <span class="how-num">2</span>
+          <span class="how-art" aria-hidden="true"><svg class="icon"><use href="#i-ticket"/></svg></span>
+          <h3 class="how-t">Get Exclusive Access</h3>
+          <p data-tbc="Reservation benefits — what the $1 gets, and the launch offer">Receive exclusive reservation benefits and be notified when our campaign goes live.</p>
+        </li>
+        <li class="how-step" style="--st:var(--goosey-soft)">
+          <span class="how-num">3</span>
+          <span class="how-art" aria-hidden="true"><svg class="icon"><use href="#i-gift"/></svg></span>
+          <h3 class="how-t">Make It Yours</h3>
+          <p data-tbc="Launch day — Kickstarter pledge, web store, or shipping? And how the $1 is handled">Complete your purchase or pledge when the campaign launches.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       THE WATER BOTTLE + MEET THE PUDDLE  ·  custom section "product-2in1"
+       One section for the product. The 2-in-1 is the focus: a looping
+       sequence — Puddle on, slid off, full of snacks — then a row of six
+       feature icons. The client asked to keep their line word for word.
+       ==================================================================== -->
+  <section class="section puddle2" id="puddle" aria-labelledby="puddle-title">
+    <svg class="wave wave-top" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q40 4 80 24 T160 24 T240 24 T320 24 T400 24 T480 24 T560 24 T640 24 T720 24 T800 24 T880 24 T960 24 T1040 24 T1120 24 T1200 24 T1280 24 T1360 24 T1440 24 V48 H0 Z"/></svg>
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="sticker" style="--bg:var(--paper)">Meet the Puddle</span>
+        <h2 id="puddle-title" class="d d-xl" data-tbc="Snack-holder claim waits on the client’s food-contact approval">The Duck holds the drink. The Puddle holds the snack.</h2>
       </div>
 
-      <div class="filters-bar">
-        <div class="filters" role="group" aria-label="Filter products">
-          <button class="pill" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="pill" type="button" data-filter="bottle" aria-pressed="false">Water bottles <span class="count">3</span></button>
-          <button class="pill" type="button" data-filter="bundle" aria-pressed="false">Bundles <span class="count">1</span></button>
-          <button class="pill" type="button" data-filter="soon" aria-pressed="false">Coming soon <span class="count">3</span></button>
+      <div class="loop" data-loop>
+        <div class="loop-stage">
+          <figure class="loop-frame is-on" data-frame="0">
+            <img src="assets/img/chichi-621.webp" alt="The Chi Chi bottle with its silicone Puddle on" loading="lazy">
+          </figure>
+          <figure class="loop-frame" data-frame="1">
+            <img src="assets/img/sleeve-off-1000.webp" alt="The Puddle slid off, standing beside the bottle" loading="lazy">
+          </figure>
+          <figure class="loop-frame" data-frame="2">
+            <img src="assets/img/puddle-snacks-640.webp" alt="The Puddle full of snacks" loading="lazy">
+          </figure>
         </div>
-        <p class="result-count" data-result-count aria-live="polite">7 products</p>
+        <ol class="loop-steps">
+          <li class="is-on" data-step="0"><button type="button"><span class="n">1</span>It holds the drink</button></li>
+          <li data-step="1"><button type="button"><span class="n">2</span>Slide the Puddle off</button></li>
+          <li data-step="2"><button type="button"><span class="n">3</span>It holds the snack</button></li>
+        </ol>
+        <!-- A real moment beside the illustration: the client's own photo of
+             the Puddle off the bottle (sample sleeve — see README). -->
+        <figure class="loop-photo">
+          <img src="assets/img/puddle-off-photo-720.webp" alt="A child holding the Puddle, with the bottle beside her" loading="lazy">
+        </figure>
       </div>
 
-      <div class="grid" data-grid>
+      <ul class="icons6" data-tbc="Confirm the product specs and claims before launch">
+        <li><span class="ic" style="--ic:var(--vincey-soft)"><svg class="icon"><use href="#i-drop"/></svg></span>9 oz capacity</li>
+        <li><span class="ic" style="--ic:var(--chichi-soft)"><svg class="icon"><use href="#i-thermo"/></svg></span>Insulated stainless steel</li>
+        <li><span class="ic" style="--ic:var(--goosey-soft)"><svg class="icon"><use href="#i-shield"/></svg></span>Spill-resistant design</li>
+        <li><span class="ic" style="--ic:var(--sun-soft)"><svg class="icon"><use href="#i-hand"/></svg></span>Made for little hands</li>
+        <li><span class="ic" style="--ic:var(--vincey-soft)"><svg class="icon"><use href="#i-sparkle"/></svg></span>Easy to clean</li>
+        <li><span class="ic" style="--ic:var(--chichi-soft)"><svg class="icon"><use href="#i-leaf"/></svg></span>BPA-free</li>
+      </ul>
+    </div>
+    <svg class="wave wave-bottom" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q40 4 80 24 T160 24 T240 24 T320 24 T400 24 T480 24 T560 24 T640 24 T720 24 T800 24 T880 24 T960 24 T1040 24 T1120 24 T1200 24 T1280 24 T1360 24 T1440 24 V48 H0 Z"/></svg>
+  </section>
 
-        <!-- Vincey -->
-        <article class="pcard" id="p-vincey" data-cat="bottle">
-          <a class="pcard-media" href="reserve.html?duck=vincey" style="--field:var(--vincey-field);--soft:var(--vincey-soft)" aria-label="Vincey bottle — reserve">
-            <span class="chip pcard-tag"><span style="width:10px;height:10px;border-radius:50%;background:var(--vincey);border:1.5px solid var(--ink)"></span>9 oz</span>
+  <!-- ====================================================================
+       RESERVE YOUR DUCKS  ·  featured-collection, no filters
+       Meeting the characters, not browsing a store: bottle, duck, a big
+       name, one short line (the client's own "core" for each), a button.
+       ==================================================================== -->
+  <section class="section shop" id="ducks" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="sticker" style="--bg:var(--sun-soft)">Reserve your duck</span>
+        <h2 id="shop-title" class="d d-xl">Meet Their New Best Friend.</h2>
+        <p class="lead">Three little ducks. Three big personalities.</p>
+        <p class="hand shop-ask">Which one is theirs?</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="pcard pcard-duck" id="p-vincey">
+          <a class="pcard-media" href="reserve.html?duck=vincey" style="--field:var(--vincey-field);--soft:var(--vincey-soft)" aria-label="Reserve Vincey">
             <span class="puddle"></span>
             <img class="peek" src="assets/img/vincey-peeking-320.webp" alt="" loading="lazy">
-            <img class="bottle" src="assets/img/vincey-621.webp" alt="The Vincey bottle: a blue duck water bottle with a blue silicone Puddle" width="621" height="1393" loading="lazy">
+            <img class="bottle" src="assets/img/vincey-621.webp" alt="The Vincey bottle" width="621" height="1393" loading="lazy">
           </a>
           <div class="pcard-body">
-            <div class="pcard-row">
-              <h3 class="pcard-name"><a href="reserve.html?duck=vincey">Vincey</a></h3>
-              <p class="pcard-price"><b>$1</b> to reserve</p>
-            </div>
-            <p class="pcard-role">The Calm Companion</p>
-            <p class="pcard-meta">9 oz insulated bottle + silicone Puddle</p>
-            <p class="pcard-later" data-tbc="Retail price for each bottle">Launch price announced soon</p>
+            <h3 class="pcard-name"><a href="reserve.html?duck=vincey">Vincey</a></h3>
+            <p class="pcard-core">Calm + Gentle</p>
             <a class="btn btn-sm btn-block" href="reserve.html?duck=vincey" style="--bg:var(--vincey-soft)"><span>Reserve Vincey</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
           </div>
         </article>
 
-        <!-- Chi Chi -->
-        <article class="pcard" id="p-chi-chi" data-cat="bottle">
-          <a class="pcard-media" href="reserve.html?duck=chi-chi" style="--field:var(--chichi-field);--soft:var(--chichi-soft)" aria-label="Chi Chi bottle — reserve">
-            <span class="chip pcard-tag"><span style="width:10px;height:10px;border-radius:50%;background:var(--chichi);border:1.5px solid var(--ink)"></span>9 oz</span>
+        <article class="pcard pcard-duck" id="p-chi-chi">
+          <a class="pcard-media" href="reserve.html?duck=chi-chi" style="--field:var(--chichi-field);--soft:var(--chichi-soft)" aria-label="Reserve Chi Chi">
             <span class="puddle"></span>
             <img class="peek" src="assets/img/chichi-peeking-320.webp" alt="" loading="lazy">
-            <img class="bottle" src="assets/img/chichi-621.webp" alt="The Chi Chi bottle: a pink duck water bottle with a blue silicone Puddle" width="621" height="1393" loading="lazy">
+            <img class="bottle" src="assets/img/chichi-621.webp" alt="The Chi Chi bottle" width="621" height="1393" loading="lazy">
           </a>
           <div class="pcard-body">
-            <div class="pcard-row">
-              <h3 class="pcard-name"><a href="reserve.html?duck=chi-chi">Chi Chi</a></h3>
-              <p class="pcard-price"><b>$1</b> to reserve</p>
-            </div>
-            <p class="pcard-role">The Brave Spark</p>
-            <p class="pcard-meta">9 oz insulated bottle + silicone Puddle</p>
-            <p class="pcard-later">Launch price announced soon</p>
+            <h3 class="pcard-name"><a href="reserve.html?duck=chi-chi">Chi Chi</a></h3>
+            <p class="pcard-core">Bold + Brave</p>
             <a class="btn btn-sm btn-block" href="reserve.html?duck=chi-chi" style="--bg:var(--chichi-soft)"><span>Reserve Chi Chi</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
           </div>
         </article>
 
-        <!-- Goosey -->
-        <article class="pcard" id="p-goosey" data-cat="bottle">
-          <a class="pcard-media" href="reserve.html?duck=goosey" style="--field:var(--goosey-field);--soft:var(--goosey-soft)" aria-label="Goosey bottle — reserve">
-            <span class="chip pcard-tag"><span style="width:10px;height:10px;border-radius:50%;background:var(--goosey);border:1.5px solid var(--ink)"></span>9 oz</span>
+        <article class="pcard pcard-duck" id="p-goosey">
+          <a class="pcard-media" href="reserve.html?duck=goosey" style="--field:var(--goosey-field);--soft:var(--goosey-soft)" aria-label="Reserve Goosey">
             <span class="puddle"></span>
             <img class="peek" src="assets/img/goosey-peeking-320.webp" alt="" loading="lazy">
-            <img class="bottle" src="assets/img/goosey-621.webp" alt="The Goosey bottle: a yellow duck water bottle with a blue silicone Puddle" width="621" height="1393" loading="lazy">
+            <img class="bottle" src="assets/img/goosey-621.webp" alt="The Goosey bottle" width="621" height="1393" loading="lazy">
           </a>
           <div class="pcard-body">
-            <div class="pcard-row">
-              <h3 class="pcard-name"><a href="reserve.html?duck=goosey">Goosey</a></h3>
-              <p class="pcard-price"><b>$1</b> to reserve</p>
-            </div>
-            <p class="pcard-role">The Sunshine Friend</p>
-            <p class="pcard-meta">9 oz insulated bottle + silicone Puddle</p>
-            <p class="pcard-later">Launch price announced soon</p>
+            <h3 class="pcard-name"><a href="reserve.html?duck=goosey">Goosey</a></h3>
+            <p class="pcard-core">Optimistic + Comforting</p>
             <a class="btn btn-sm btn-block" href="reserve.html?duck=goosey" style="--bg:var(--goosey-soft)"><span>Reserve Goosey</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
           </div>
         </article>
-
-        <!-- The Duck Trio -->
-        <article class="pcard" id="p-trio" data-cat="bundle">
-          <a class="pcard-media" href="reserve.html?duck=trio" style="--field:var(--goosey-field);--soft:var(--sun-soft)" aria-label="The Duck Trio — reserve">
-            <span class="chip pcard-tag">3 bottles</span>
-            <span class="burst pcard-burst">Bundle</span>
-            <span class="puddle" style="width:84%"></span>
-            <img class="wide" src="assets/img/trio-1046.webp" alt="All three bottles together: Vincey, Chi Chi and Goosey" width="1046" height="696" loading="lazy">
-          </a>
-          <div class="pcard-body">
-            <div class="pcard-row">
-              <h3 class="pcard-name"><a href="reserve.html?duck=trio">The Duck Trio</a></h3>
-              <p class="pcard-price"><b>$1</b> to reserve</p>
-            </div>
-            <p class="pcard-role">All three friends, together</p>
-            <p class="pcard-meta">3 bottles + 3 silicone Puddles</p>
-            <p class="pcard-later" data-tbc="Trio bundle is a proposal — offer and price not confirmed">Bundle price announced soon</p>
-            <a class="btn btn-sm btn-block" href="reserve.html?duck=trio" style="--bg:var(--sun-soft)"><span>Reserve the Trio</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
-          </div>
-        </article>
-
-        <!-- Personalized Puddle (coming soon) -->
-        <article class="pcard" data-cat="soon">
-          <div class="pcard-media" style="--field:var(--chichi-field);--soft:var(--chichi-soft)">
-            <span class="chip pcard-tag">Add-on</span>
-            <span class="burst pcard-burst" style="--bg:var(--chichi-soft)">Coming soon</span>
-            <span class="puddle" style="width:58%;bottom:10%"></span>
-            <span class="art" style="padding:16% 14% 14%"><img src="assets/img/puddle-lucy-640.webp" alt="Concept: a blue silicone Puddle with the name Lucy on it, filled with snacks" loading="lazy"></span>
-          </div>
-          <div class="pcard-body">
-            <h3 class="pcard-name">Personalized Puddle</h3>
-            <p class="pcard-role">Your Duck. Your Puddle. Your Way.</p>
-            <p class="pcard-meta">Your little one’s name on their very own Puddle.</p>
-            <p class="pcard-later" data-tbc="Personalization is held back on the main site — confirm it can be teased here">Coming soon</p>
-            <button class="btn btn-sm btn-block btn-ghost btn-plain" type="button" id="nt-puddle" data-notify="Personalized Puddles"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Notify me</span></button>
-          </div>
-        </article>
-
-        <!-- Theme song (coming soon) -->
-        <article class="pcard" data-cat="soon">
-          <div class="pcard-media" style="--field:var(--goosey-field);--soft:var(--goosey-soft)">
-            <span class="chip pcard-tag">Digital</span>
-            <span class="burst pcard-burst" style="--bg:var(--goosey-soft)">Coming soon</span>
-            <span class="puddle" style="width:56%"></span>
-            <span class="notes-art">
-              <img class="duck" src="assets/img/goosey-cheer-600.webp" alt="Goosey cheering" loading="lazy">
-              <svg class="note n1 icon" aria-hidden="true"><use href="#i-music"/></svg>
-              <svg class="note n2 icon" aria-hidden="true"><use href="#i-music"/></svg>
-              <svg class="note n3 icon" aria-hidden="true"><use href="#i-music"/></svg>
-            </span>
-          </div>
-          <div class="pcard-body">
-            <h3 class="pcard-name">Personalized Theme Song</h3>
-            <p class="pcard-role">Their duck, singing their name</p>
-            <p class="pcard-meta">A duck theme song made just for your little one.</p>
-            <p class="pcard-later" data-tbc="Theme song is a Kickstarter add-on idea — confirm it will also sell in Shopify">Coming soon</p>
-            <button class="btn btn-sm btn-block btn-ghost btn-plain" type="button" id="nt-song" data-notify="personalized theme songs"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Notify me</span></button>
-          </div>
-        </article>
-
-        <!-- Stickers (coming soon) -->
-        <article class="pcard" data-cat="soon">
-          <div class="pcard-media" style="--field:var(--vincey-field);--soft:var(--vincey-soft)">
-            <span class="chip pcard-tag">Merch</span>
-            <span class="burst pcard-burst" style="--bg:var(--sky-soft)">Coming soon</span>
-            <span class="stickers-art">
-              <img class="s1 diecut" src="assets/img/vincey-wink-520.webp" alt="" loading="lazy">
-              <img class="s2 diecut" src="assets/img/chichi-wave-680.webp" alt="" loading="lazy">
-              <img class="s3 diecut" src="assets/img/goosey-cheer-600.webp" alt="" loading="lazy">
-            </span>
-          </div>
-          <div class="pcard-body">
-            <h3 class="pcard-name">Duck Squad Stickers</h3>
-            <p class="pcard-role">Vincey, Chi Chi &amp; Goosey</p>
-            <p class="pcard-meta">A sheet of die-cut character stickers.</p>
-            <p class="pcard-later" data-tbc="Stickers / hats / merch named as possible rewards — confirm range and whether Kickstarter-only">Coming soon</p>
-            <button class="btn btn-sm btn-block btn-ghost btn-plain" type="button" id="nt-stickers" data-notify="Duck Squad stickers"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span>Notify me</span></button>
-          </div>
-        </article>
-
       </div>
-    </div>
-  </section>
 
-  <!-- ====================================================================
-       RESERVE BAND  ·  custom section "reserve-promo"
-       blocks: eyebrow, heading, text, step ×3, buttons · image + overlay card
-       ==================================================================== -->
-  <section class="section" style="padding-top:0" aria-labelledby="rband-title">
-    <div class="wrap">
-      <div class="rband">
-        <div class="rband-copy">
-          <span class="sticker" style="--bg:var(--sun)">Before we launch</span>
-          <h2 id="rband-title" class="d d-xl">Reserve your duck for $1.</h2>
-          <p class="lead">Hold your duck now and be first in line the day we launch.</p>
-          <ol class="rsteps">
-            <li><span class="n">1</span><div><b>Reserve for $1 today</b><span>Choose your duck and hold your spot.</span></div></li>
-            <li><span class="n">2</span><div><b>Get first pick on launch day</b><span>Reservers get the launch link before anyone else.</span></div></li>
-            <li><span class="n">3</span><div><b>Pay the rest, get your bottle</b><span data-tbc="How the $1 is credited toward the final price">Your $1 already counts toward it.</span></div></li>
-          </ol>
-          <div class="rband-ctas">
-            <a class="btn" href="reserve.html"><span>Reserve for $1</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
-            <a class="link" href="reserve.html#how">How reservations work <svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-          </div>
+      <!-- THE ORIGINAL QUACK PACK — the bundle, as a band of its own -->
+      <div class="qpack" id="p-trio">
+        <div class="qpack-art">
+          <span class="puddle"></span>
+          <img src="assets/img/trio-1046.webp" alt="All three bottles together: Vincey, Chi Chi and Goosey" width="1046" height="696" loading="lazy">
         </div>
-        <div class="rband-media">
-          <div class="squircle"><img src="assets/img/sample-turf-960.webp" alt="Three Ducks ’n Puddles sample bottles standing on grass in warm light" width="960" height="640" loading="lazy"></div>
-          <img class="rband-duck" src="assets/img/vincey-wink-520.webp" alt="" loading="lazy">
+        <div class="qpack-copy">
+          <span class="sticker" style="--bg:var(--paper)">The Original Quack Pack</span>
+          <h3 class="d d-lg">Can’t choose just one?</h3>
+          <p class="lead">Bring the whole squad home!</p>
+          <a class="btn" href="reserve.html?duck=trio" style="--bg:var(--sun)" data-tbc="Quack Pack bundle — offer and price not confirmed"><span>Reserve the Quack Pack</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ====================================================================
-       DUCK FINDER  ·  custom section "duck-finder" (one block per duck)
-       Copy: the client's character sheet + parent lines, verbatim.
+       DUCK FINDER  ·  custom section "duck-finder" — optional, one question
        ==================================================================== -->
   <section class="section" id="finder" style="padding-top:0" aria-labelledby="finder-title">
     <div class="wrap">
       <div class="sec-head center">
         <span class="sticker">Duck finder</span>
-        <h2 id="finder-title" class="d d-xl">Which duck is theirs?</h2>
-        <p class="lead">Every duck has a personality. Pick the line that sounds most like your little one.</p>
+        <h2 id="finder-title" class="d d-xl">Not Sure Which Duck Is Theirs?</h2>
+        <p class="lead">Let’s find their little friend!</p>
       </div>
 
       <div class="finder-box" data-finder data-duck="vincey">
@@ -397,14 +342,11 @@
         <div class="finder-result" aria-live="polite">
           <img class="finder-art" data-f="art" src="assets/img/vincey-wink-520.webp" alt="Vincey, waving" loading="lazy">
           <div class="finder-info">
-            <p class="mono" data-f="role">The Calm Companion</p>
             <h3 class="d finder-name" data-f="name">Vincey</h3>
             <p class="hand finder-core" data-f="core">Calm + Gentle</p>
             <p class="bubble" data-f="saying">“Take your time. I’ll be right here.”</p>
-            <p class="body" data-f="body">Vincey is the friend who takes his time. Calm, gentle, and always close by, he reminds little ones to trust themselves, go at their own pace, and find courage within.</p>
             <div class="finder-ctas">
               <a class="btn btn-sm" data-f="cta" href="reserve.html?duck=vincey" style="--bg:var(--paper)"><span>Reserve Vincey for $1</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
-              <a class="link" data-f="meet" href="https://ducksnpuddles.com/ducks/vincey"><span>Meet Vincey</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </div>
@@ -413,46 +355,13 @@
   </section>
 
   <!-- ====================================================================
-       MEET THE PUDDLE  ·  sections/image-with-text + multicolumn blocks
-       Copy and specs: content/brand.ts on the main site.
-       ==================================================================== -->
-  <section class="section feat" aria-labelledby="feat-title">
-    <svg class="wave wave-top" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q40 4 80 24 T160 24 T240 24 T320 24 T400 24 T480 24 T560 24 T640 24 T720 24 T800 24 T880 24 T960 24 T1040 24 T1120 24 T1200 24 T1280 24 T1360 24 T1440 24 V48 H0 Z"/></svg>
-    <div class="wrap feat-grid">
-      <div class="feat-media">
-        <div class="squircle"><img src="assets/img/sleeve-off-1000.webp" alt="A Chi Chi bottle beside its silicone Puddle, slid off and standing on its own" width="1000" height="1144" loading="lazy"></div>
-        <span class="chip c1">1 · Protective sleeve</span>
-        <span class="chip c2" data-tbc="Snack-holder claim waits on the client’s food-contact approval">2 · Snack holder</span>
-      </div>
-      <div class="feat-copy">
-        <span class="sticker" style="--bg:var(--paper)">Meet the Puddle</span>
-        <h2 id="feat-title" class="d d-xl" data-tbc="Snack-holder claim waits on the client’s food-contact approval">The Duck holds the drink. The Puddle holds the snack.</h2>
-        <p class="lead">One adorable bottle. Two everyday essentials. Slide off the silicone Puddle and it’s ready for snacks.</p>
-        <ul class="feat-list">
-          <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg></span><span><b>2-in-1 silicone Puddle</b><span>Food-safe sleeve + snack cup</span></span></li>
-          <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-thermo"/></svg></span><span><b>Just the right size</b><span>9 oz stainless steel, insulated</span></span></li>
-          <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-seal"/></svg></span><span><b>Flip-top straw lid</b><span>Snaps securely closed</span></span></li>
-          <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span><b>Spill-resistant</b><span>Because spills happen</span></span></li>
-          <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span><span><b>Easy to clean</b><span>Dishwasher-safe bottle &amp; cap*</span></span></li>
-          <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span><span><b>BPA-free</b><span>Your kids matter. We give a duck.</span></span></li>
-          <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg></span><span><b>Little-hand friendly</b><span>Lightweight + easy to grip</span></span></li>
-          <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-baby"/></svg></span><span><b>Made for little ones</b><span>For toddlers &amp; preschoolers</span></span></li>
-        </ul>
-        <p class="footnote">*Bottle and cap are dishwasher safe. Hand-wash the silicone sleeve.</p>
-      </div>
-    </div>
-    <svg class="wave wave-bottom" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q40 4 80 24 T160 24 T240 24 T320 24 T400 24 T480 24 T560 24 T640 24 T720 24 T800 24 T880 24 T960 24 T1040 24 T1120 24 T1200 24 T1280 24 T1360 24 T1440 24 V48 H0 Z"/></svg>
-  </section>
-
-  <!-- ====================================================================
-       IN THE WILD  ·  custom section "scrapbook-gallery" (photo / video blocks)
-       The main site's gallery (components/sections/InTheWild.tsx), same copy,
-       same taped-print rail, same clips.
+       LIFESTYLE PHOTOS  ·  custom section "scrapbook-gallery"
+       The pictures tell the story: the client's newest photos first.
        ==================================================================== -->
   <section class="wild" id="wild" aria-label="The ducks out in the world">
     <div class="wrap">
       <div class="wild-head">
-        <p class="lead measure">Big adventures, little moments, and every puddle in between &mdash; Chi&nbsp;Chi, Vincey, and Goosey are ready to come along!</p>
+        <h2 class="d d-lg">Big adventures. Little friends.</h2>
         <div class="wild-controls" aria-hidden="true">
           <button type="button" class="wild-arrow" data-rail-step="-1" tabindex="-1"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg></button>
           <button type="button" class="wild-arrow" data-rail-step="1" tabindex="-1"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></button>
@@ -464,44 +373,39 @@
       <svg class="drops-a" viewBox="0 0 46 40" fill="none"><path d="M9 30C6 24 9.5 14 15 6M22 33c-2-7 1.5-17 7-25M35 30c-1.5-5 1-12 5-18"/></svg>
       <svg class="drops-b" viewBox="0 0 40 36" fill="none"><path d="M8 27c-2.5-5 .5-13 5-19M20 30c-1.6-6 1.2-14 5.6-21"/></svg>
     </span>
-    <ul class="wild-rail" data-rail aria-label="Photos and clips from the duck pond">
-    <li class="wcard" data-i="0" data-kind="photo" data-stack="one" style="--shot-aspect:0.6667">
-      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/sample-playground-640.webp" alt="A child drinking at a playground table, two more bottles beside her." loading="lazy"></span></div>
+    <ul class="wild-rail" data-rail aria-label="Photos from the duck pond">
+    <li class="wcard" data-i="0" data-kind="photo" data-stack="one" style="--shot-aspect:0.75">
+      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/life-giggle-640.webp" alt="A giggling girl holding her duck bottle at the playground." loading="lazy"></span></div>
     </li>
-    <li class="wcard" data-i="1" data-kind="video" data-stack="one">
+    <li class="wcard" data-i="1" data-kind="photo" data-stack="one" style="--shot-aspect:0.69">
+      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/life-closeup-640.webp" alt="A girl looking down at the duck bottle in her hands." loading="lazy"></span></div>
+    </li>
+    <li class="wcard" data-i="2" data-kind="photo" data-stack="one" style="--shot-aspect:0.75">
+      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/life-slide-640.webp" alt="A smiling girl on a slide with her duck bottle." loading="lazy"></span></div>
+    </li>
+    <li class="wcard" data-i="3" data-kind="photo" data-stack="one" style="--shot-aspect:0.69">
+      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/life-pogo-640.webp" alt="A girl on a pogo stick, two duck bottles waiting on the ground." loading="lazy"></span></div>
+    </li>
+    <li class="wcard" data-i="4" data-kind="photo" data-stack="one" style="--shot-aspect:0.75">
+      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/life-climb-640.webp" alt="A girl sitting on the climbing steps with her duck bottle." loading="lazy"></span></div>
+    </li>
+    <li class="wcard" data-i="5" data-kind="photo" data-stack="one" style="--shot-aspect:0.68">
+      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/life-reach-640.webp" alt="A toddler reaching for a duck bottle on the playground steps." loading="lazy"></span></div>
+    </li>
+    <li class="wcard" data-i="0" data-kind="video" data-stack="one">
       <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><video playsinline muted loop preload="none" poster="assets/img/poster-duck-2-540.webp" src="assets/video/duck-2-540.mp4"></video><button type="button" class="play" data-play><span class="vh">Play — Two ducks, one afternoon.</span><svg class="i-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><svg class="i-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></button></span></div>
     </li>
-    <li class="wcard" data-i="2" data-kind="photo" data-stack="two" style="--shot-aspect:1.5">
-      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/sample-turf-960.webp" alt="Three bottles standing on sunlit grass." loading="lazy"></span></div>
-      <div class="wframe under"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/sample-splashpad-640.webp" alt="A bottle on the painted surface of a splash pad." loading="lazy"></span></div>
+    <li class="wcard" data-i="1" data-kind="photo" data-stack="one" style="--shot-aspect:0.6667">
+      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/life-cuddle-640.webp" alt="A girl cuddling her duck bottle against her cheek." loading="lazy"></span></div>
     </li>
-    <li class="wcard" data-i="3" data-kind="photo" data-stack="one" style="--shot-aspect:0.6667">
-      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/sample-armful-640.webp" alt="A child carrying three bottles in both arms across a lawn." loading="lazy"></span></div>
-    </li>
-    <li class="wcard" data-i="4" data-kind="video" data-stack="one">
-      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><video playsinline muted loop preload="none" poster="assets/img/poster-duck-3-540.webp" src="assets/video/duck-3-540.mp4"></video><button type="button" class="play" data-play><span class="vh">Play — Three of them, out in the world.</span><svg class="i-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><svg class="i-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></button></span></div>
-    </li>
-    <li class="wcard" data-i="5" data-kind="photo" data-stack="one" style="--shot-aspect:0.6667">
-      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/sample-carry-640.webp" alt="A child carrying a bottle by its handle." loading="lazy"></span></div>
-    </li>
-    <li class="wcard" data-i="0" data-kind="photo" data-stack="one" style="--shot-aspect:0.6667">
-      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/sample-sunup-640.webp" alt="Two parents holding bottles up towards the afternoon light." loading="lazy"></span></div>
-    </li>
-    <li class="wcard" data-i="1" data-kind="video" data-stack="one">
-      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><video playsinline muted loop preload="none" poster="assets/img/poster-duck-4-540.webp" src="assets/video/duck-4-540.mp4"></video><button type="button" class="play" data-play><span class="vh">Play — A bottle going everywhere the day goes.</span><svg class="i-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><svg class="i-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></button></span></div>
-    </li>
-    <li class="wcard" data-i="2" data-kind="photo" data-stack="two" style="--shot-aspect:1.3333">
-      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/sample-beach-960.webp" alt="Three bottles on wet sand at dusk." loading="lazy"></span></div>
-      <div class="wframe under"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/cart-path-640.webp" alt="Two children walking hand in hand down a sunlit path." loading="lazy"></span></div>
+    <li class="wcard" data-i="2" data-kind="photo" data-stack="one" style="--shot-aspect:0.6667">
+      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/sample-playground-640.webp" alt="A child drinking at a playground table, two more bottles beside her." loading="lazy"></span></div>
     </li>
     <li class="wcard" data-i="3" data-kind="video" data-stack="one">
-      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><video playsinline muted loop preload="none" poster="assets/img/poster-duck-1-540.webp" src="assets/video/duck-1-540.mp4"></video><button type="button" class="play" data-play><span class="vh">Play — Straight from the pool to the towel.</span><svg class="i-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><svg class="i-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></button></span></div>
+      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><video playsinline muted loop preload="none" poster="assets/img/poster-duck-4-540.webp" src="assets/video/duck-4-540.mp4"></video><button type="button" class="play" data-play><span class="vh">Play — A bottle going everywhere the day goes.</span><svg class="i-play" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><svg class="i-pause" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></button></span></div>
     </li>
     <li class="wcard" data-i="4" data-kind="photo" data-stack="one" style="--shot-aspect:0.6667">
-      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/sample-swing-640.webp" alt="A bottle tucked beside a toddler in a playground swing." loading="lazy"></span></div>
-    </li>
-    <li class="wcard" data-i="5" data-kind="photo" data-stack="one" style="--shot-aspect:0.6667">
-      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/sample-mosaic-640.webp" alt="Three bottles on stone beside a blue fountain." loading="lazy"></span></div>
+      <div class="wframe"><span class="tape" aria-hidden="true"></span><span class="shot"><img src="assets/img/sample-armful-640.webp" alt="A child carrying three bottles in both arms across a lawn." loading="lazy"></span></div>
     </li>
     </ul>
     <div class="wrap">
@@ -512,44 +416,149 @@
   </section>
 
   <!-- ====================================================================
+       THE FIRST FLOCK  ·  custom section "reserve-promo"
+       The invitation: the client's wording. The benefits list is a
+       placeholder — they want to brainstorm what reserving gets you.
+       ==================================================================== -->
+  <section class="section" id="flock" style="padding-top:0" aria-labelledby="flock-title">
+    <div class="wrap">
+      <div class="rband flock">
+        <div class="rband-copy">
+          <span class="sticker" style="--bg:var(--sun)">The First Flock</span>
+          <h2 id="flock-title" class="d d-xl">Be a Part of The First Flock.</h2>
+          <p class="lead">Reserve your duck for just $1 and become part of the adventure from the very beginning.</p>
+          <ul class="flock-perks" data-tbc="Reservation benefits — what the $1 gets, and the launch offer">
+            <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>Exclusive founding-member pricing</li>
+            <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>First to know when we launch</li>
+            <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></span>A special founding-member surprise</li>
+          </ul>
+          <div class="rband-ctas">
+            <a class="btn" href="reserve.html"><span>Reserve Your Duck</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+        <div class="rband-media flock-art" aria-hidden="true">
+          <span class="flock-pond"></span>
+          <img class="fd fd-1" src="assets/img/vincey-wink-520.webp" alt="">
+          <img class="fd fd-2" src="assets/img/chichi-wave-680.webp" alt="">
+          <img class="fd fd-3" src="assets/img/goosey-cheer-600.webp" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       FROM OUR FAMILY TO YOURS  ·  founder video
+       Slot only: the video is the client's to record. Recommended for the
+       reservation confirmation page; a short version can live here.
+       ==================================================================== -->
+  <section class="section" id="story" style="padding-top:0" aria-labelledby="story-title">
+    <div class="wrap founders family">
+      <div class="founders-photo family-video" data-tbc="Founder video — the client’s to record; landing page or confirmation page?">
+        <img src="assets/img/founders-640.webp" alt="Larisa and Vinny, the founders of Ducks ’n Puddles" loading="lazy">
+        <span class="family-play" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span>
+        <span class="chip">Video coming soon</span>
+      </div>
+      <div class="founders-copy">
+        <span class="sticker">From our family to yours</span>
+        <blockquote>
+          <span>Ducks ’n Puddles began with a feeling we wanted every child to have:</span>
+          The comfort of knowing they have a little friend by their side, wherever life takes them.
+        </blockquote>
+        <cite>— Larisa &amp; Vinny</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
        FAQ  ·  sections/collapsible-content.liquid
+       The client's ten questions. Answers we can stand behind are written;
+       the rest wait on pricing, launch and reservation terms.
        ==================================================================== -->
   <section class="section faq-blue" id="faq" aria-labelledby="faq-title">
-    <!-- Blue, like the main site's last band, so the footer's wave has water
-         above it. The brand wave (not the sine) is its top edge. -->
     <svg class="wave wave-top wave-brand" viewBox="0 0 3000 237.6" preserveAspectRatio="none" aria-hidden="true"><path d="M 0 9.5 C 165 9.5 165 177.6 330 177.6 C 415 177.6 415 89.8 500 89.8 C 585 89.8 585 177.6 670 177.6 C 835 177.6 835 9.5 1000 9.5 C 1165 9.5 1165 177.6 1330 177.6 C 1415 177.6 1415 89.8 1500 89.8 C 1585 89.8 1585 177.6 1670 177.6 C 1835 177.6 1835 9.5 2000 9.5 C 2165 9.5 2165 177.6 2330 177.6 C 2415 177.6 2415 89.8 2500 89.8 C 2585 89.8 2585 177.6 2670 177.6 C 2835 177.6 2835 9.5 3000 9.5 L 3000 237.6 L 0 237.6 Z"/></svg>
     <div class="wrap faq-grid">
       <div class="faq-aside">
         <span class="sticker">Good questions</span>
         <h2 id="faq-title" class="d d-xl">Before you reserve.</h2>
-        <p class="lead">Still curious? Write to us at <a href="mailto:team@ducksnpuddles.com">team@ducksnpuddles.com</a> — a real person answers.</p>
+        <p class="lead">Still curious? <a href="mailto:team@ducksnpuddles.com">team@ducksnpuddles.com</a></p>
       </div>
       <div class="acc">
         <details open>
-          <summary>How does the $1 reservation work?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="ans"><p data-tbc="How the $1 is credited toward the final price">You pay $1 to hold your duck. On launch day, reservers get the launch link before anyone else, so you get first pick — and your $1 counts toward your bottle when you complete your order.</p></div>
+          <summary>What is Ducks ’n Puddles?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>Duck water bottles for little ones — three lovable characters, each a water bottle and a little friend in one.</p></div>
         </details>
         <details>
-          <summary>Is the $1 refundable?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="ans"><p data-tbc="Whether the deposit is refundable, and how refunds are handled">We’ll publish the full reservation terms, including refunds, right here before you pay — no small print surprises.</p></div>
+          <summary>What is the Puddle?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p data-tbc="Snack-holder claim waits on the client’s food-contact approval">The removable silicone sleeve on every bottle. It protects the bottle — and slides off to hold their snacks.</p></div>
         </details>
         <details>
-          <summary>When will the bottles ship?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="ans"><p data-tbc="Fulfilment timeline — ‘several months after the campaign’ per meeting">Bottles ship once production is complete. We’ll share a confirmed timeline before launch, and reservers get updates as production moves along.</p></div>
+          <summary>What does my $1 reservation get me?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p data-tbc="Reservation benefits — what the $1 gets, and the launch offer">Your place in The First Flock, with exclusive reservation benefits and the first word when we launch.</p></div>
         </details>
         <details>
-          <summary>What comes with each bottle?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="ans"><p>Every Duck comes with its very own removable silicone Puddle — a 9 oz stainless steel insulated bottle with a flip-top straw lid, plus the sleeve that slides on and off.</p></div>
+          <summary>When can I purchase or pledge for my duck?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p data-tbc="Launch day — Kickstarter pledge, web store, or shipping? And how the $1 is handled">When our campaign goes live. Reservers hear first.</p></div>
         </details>
         <details>
-          <summary>How do I clean it?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="ans"><p>The bottle and cap are dishwasher safe. Hand-wash the silicone sleeve.</p></div>
+          <summary>Is my reservation refundable?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p data-tbc="Whether the deposit is refundable, and how refunds are handled">We’ll publish the full reservation terms, including refunds, before you pay.</p></div>
         </details>
         <details>
-          <summary>What age is it for?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="ans"><p>It’s designed for toddlers and preschoolers — lightweight, easy to grip, and sized for little hands.</p></div>
+          <summary>How much will the water bottles cost?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p data-tbc="Retail price for each bottle">We’ll announce launch pricing soon — reservers first.</p></div>
+        </details>
+        <details>
+          <summary>When will my duck arrive?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p data-tbc="Fulfilment timeline — ‘several months after the campaign’ per meeting">Once production is complete. We’ll share a confirmed timeline before launch.</p></div>
+        </details>
+        <details>
+          <summary>Can I reserve more than one duck?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p data-tbc="Limit per customer / multiple reservations">Yes — reserve each duck you’d like, or the whole Original Quack Pack.</p></div>
+        </details>
+        <details>
+          <summary>What ages are the water bottles designed for?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>Toddlers and preschoolers — light, easy to grip, and sized for little hands.</p></div>
+        </details>
+        <details>
+          <summary>How do I clean my duck and Puddle?<span class="pm"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><p>The bottle and cap are dishwasher safe. Hand-wash the silicone Puddle.</p></div>
         </details>
       </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       FINAL CALL TO ACTION
+       ==================================================================== -->
+  <section class="section final" aria-labelledby="final-title">
+    <div class="wrap final-inner">
+      <img class="final-ducks" src="assets/img/trio-walk-560.webp" alt="" loading="lazy">
+      <h2 id="final-title" class="d d-xl">Which duck will be theirs?</h2>
+      <p class="final-price">Reserve yours for just $1.</p>
+      <a class="btn btn-lg" href="reserve.html" style="--bg:var(--sun)"><span>Reserve Your Duck</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       EMAIL SIGN-UP  ·  newsletter (customer form, tag: prelaunch-lead)
+       The secondary option, for visitors not ready to reserve.
+       ==================================================================== -->
+  <section class="section news" id="updates" aria-labelledby="news-title">
+    <svg class="wave wave-top" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q40 4 80 24 T160 24 T240 24 T320 24 T400 24 T480 24 T560 24 T640 24 T720 24 T800 24 T880 24 T960 24 T1040 24 T1120 24 T1200 24 T1280 24 T1360 24 T1440 24 V48 H0 Z"/></svg>
+    <div class="wrap news-grid">
+      <div class="news-copy">
+        <span class="sticker" style="--bg:var(--cream)">Stay in the loop</span>
+        <h2 id="news-title" class="d d-xl">Not ready to reserve?</h2>
+        <p class="lead">Get updates for free. We’ll tell you the moment we launch.</p>
+      </div>
+      <form class="news-form" data-capture data-ok="You’re in! We’ll email you the moment we launch." novalidate>
+        <label class="label" for="news-email">Your email</label>
+        <div class="inline-form">
+          <input class="field" id="news-email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn btn-plain" type="submit" style="--bg:var(--sun-soft)">Sign me up</button>
+        </div>
+        <p class="fine" style="color:var(--ink)">No spam, just ducks. Unsubscribe any time.</p>
+      </form>
     </div>
   </section>
 
@@ -557,10 +566,9 @@
 
 <!-- ======================================================================
      FOOTER  ·  sections/footer.liquid
-     The main site's footer (components/SiteFooter.tsx): the wave crest with
-     the swimming duck, the tagline and socials, three link columns, the mark
-     on the rule and the "Come Back to the Pond Soon!" send-off over the three
-     ducks. Links point at the shop where the shop has the page.
+     The main site's footer, minimal for the landing page: the wave crest with
+     the swimming duck, the tagline, socials and email, one row of links, the
+     mark on the rule and the send-off over the three ducks.
      ====================================================================== -->
 <footer class="ftr">
   <div class="ftr-crest">
@@ -584,36 +592,14 @@
         <a class="ftr-email" href="mailto:team@ducksnpuddles.com">team@ducksnpuddles.com</a>
       </div>
 
-      <nav class="ftr-cols" aria-label="Footer">
-        <div>
-          <h2 class="ftr-colh">Explore</h2>
-          <ul class="ftr-links">
-            <li><a href="index.html">Shop All</a></li>
-            <li><a href="reserve.html">Reserve for $1</a></li>
-            <li><a href="https://ducksnpuddles.com/#ducks">Meet the Ducks</a></li>
-            <li><a href="https://ducksnpuddles.com/#story">Our Story</a></li>
-            <li><a href="https://ducksnpuddles.com/#foundation">The Foundation</a></li>
-            <li><a href="https://ducksnpuddles.com/blog">The Blog</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="ftr-colh">The Ducks</h2>
-          <ul class="ftr-links">
-            <li><a href="reserve.html?duck=vincey">Vincey</a></li>
-            <li><a href="reserve.html?duck=chi-chi">Chi Chi</a></li>
-            <li><a href="reserve.html?duck=goosey">Goosey</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="ftr-colh">Help</h2>
-          <ul class="ftr-links">
-            <li><a href="#faq">FAQs</a></li>
-            <li><a href="https://ducksnpuddles.com/contact">Contact Us</a></li>
-            <li><a href="#" data-tbc="Refund policy — must cover the $1 reservation">Refund Policy</a></li>
-            <li><a href="https://ducksnpuddles.com/privacy">Privacy Policy</a></li>
-            <li><a href="https://ducksnpuddles.com/terms">Terms of Service</a></li>
-          </ul>
-        </div>
+      <!-- MINIMAL FOOTER (Dec 2026): the three link columns are gone —
+           one row of the links a reserver might need. -->
+      <nav class="ftr-mini" aria-label="Footer">
+        <a href="#faq">FAQs</a>
+        <a href="https://ducksnpuddles.com/contact">Contact Us</a>
+        <a href="#" data-tbc="Refund policy — must cover the $1 reservation">Refund Policy</a>
+        <a href="https://ducksnpuddles.com/privacy">Privacy Policy</a>
+        <a href="https://ducksnpuddles.com/terms">Terms of Service</a>
       </nav>
     </div>
 
@@ -636,6 +622,15 @@
   <div class="ftr-ducks" aria-hidden="true" data-follow-ducks><video src="assets/video/ducks-follow-1600.mp4" poster="assets/img/ducks-follow-poster.jpg" width="1200" height="675" muted playsinline preload="auto" tabindex="-1"></video></div>
 </footer>
 
-<script src="assets/theme.js?v=6" defer></script>
+<!-- STICKY RESERVE BAR (phones): appears once the hero's button scrolls away -->
+<div class="sticky-buy">
+  <div class="who">
+    <img src="assets/img/trio-walk-560.webp" alt="" style="--sb-bg:var(--sun-soft)">
+    <div><b>Reserve your duck</b><span>Just $1 before we launch</span></div>
+  </div>
+  <a class="btn btn-sm btn-plain" href="reserve.html" style="--bg:var(--sun)">Reserve</a>
+</div>
+
+<script src="assets/theme.js?v=7" defer></script>
 </body>
 </html>

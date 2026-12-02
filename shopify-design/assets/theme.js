@@ -160,22 +160,48 @@
         finder.dataset.duck = k
         $('[data-f=art]', finder).src = d.art
         $('[data-f=art]', finder).alt = `${d.name}, waving`
-        $('[data-f=role]', finder).textContent = d.role
-        $('[data-f=name]', finder).textContent = d.name
-        $('[data-f=core]', finder).textContent = d.core
-        $('[data-f=saying]', finder).textContent = d.saying
-        $('[data-f=body]', finder).textContent = d.body
+        /* Each field is optional: the landing page's shorter finder (Dec
+           2026) drops the role line and the long description. */
+        const put = (f, v) => { const el = $(`[data-f=${f}]`, finder); if (el) el.textContent = v }
+        put('role', d.role)
+        put('name', d.name)
+        put('core', d.core)
+        put('saying', d.saying)
+        put('body', d.body)
         const cta = $('[data-f=cta]', finder)
         cta.href = `reserve.html?duck=${k}`
         $('span', cta).textContent = `Reserve ${d.name} for $1`
         $('[data-f=cta]', finder).style.setProperty('--bg', 'var(--paper)')
         const meet = $('[data-f=meet]', finder)
-        meet.href = `https://ducksnpuddles.com/ducks/${k}`
-        $('span', meet).textContent = `Meet ${d.name}`
+        if (meet) {
+          meet.href = `https://ducksnpuddles.com/ducks/${k}`
+          $('span', meet).textContent = `Meet ${d.name}`
+        }
         finder.classList.remove('is-swapping')
       }, 180)
     }
     $$('input[name=kid]', finder).forEach((r) => r.addEventListener('change', () => set(r.value)))
+  }
+
+  /* ---- the 2-in-1 loop: Puddle on → slid off → full of snacks -----------
+     In Shopify: a <loop-steps> element. Advances on its own every few
+     seconds; a step button jumps to that frame and the loop carries on from
+     there. Pauses off screen, and does not run under reduced motion. */
+  const loop = $('[data-loop]')
+  if (loop) {
+    const frames = $$('[data-frame]', loop)
+    const steps = $$('[data-step]', loop)
+    let at = 0
+    let timer = 0
+    const show = (i) => {
+      at = (i + frames.length) % frames.length
+      frames.forEach((f, k) => f.classList.toggle('is-on', k === at))
+      steps.forEach((st, k) => st.classList.toggle('is-on', k === at))
+    }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const run = () => { clearInterval(timer); if (!still) timer = setInterval(() => show(at + 1), 2600) }
+    steps.forEach((st, k) => $('button', st).addEventListener('click', () => { show(k); run() }))
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) run(); else clearInterval(timer) }, { threshold: 0.3 }).observe(loop)
   }
 
   /* ---- reservation page: duck pick drives the gallery ------------------- */
@@ -183,7 +209,7 @@
     vincey: { name: 'Vincey', line: 'The Calm Companion', file: 'vincey', soft: 'var(--vincey-soft)', field: 'var(--vincey-field)' },
     'chi-chi': { name: 'Chi Chi', line: 'The Brave Spark', file: 'chichi', soft: 'var(--chichi-soft)', field: 'var(--chichi-field)' },
     goosey: { name: 'Goosey', line: 'The Sunshine Friend', file: 'goosey', soft: 'var(--goosey-soft)', field: 'var(--goosey-field)' },
-    trio: { name: 'All three', line: 'Vincey, Chi Chi & Goosey', multi: true, soft: 'var(--sky-soft)', field: 'var(--vincey-field)' },
+    trio: { name: 'The Original Quack Pack', line: 'Vincey, Chi Chi & Goosey', multi: true, soft: 'var(--sky-soft)', field: 'var(--vincey-field)' },
   }
   const stage = $('[data-stage]')
   if (stage) {
