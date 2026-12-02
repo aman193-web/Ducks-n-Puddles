@@ -1995,6 +1995,137 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
 .pcard-duck .pcard-body { padding: 14px 8px 0; }
 .pcard-duck .pcard-core { margin-bottom: 16px; }
 .hero { z-index: 2; }
+
+/* =============================================================================
+   LANDING PAGE — HERO, FINDER AND FIRST FLOCK POLISH
+   ============================================================================= */
+
+/* ---- hero: a bright sky, a big title, the product as the hero ---------------- */
+.hero {
+  background:
+    radial-gradient(60% 70% at 78% 42%, rgba(255, 255, 255, .7), transparent 70%),
+    linear-gradient(180deg, #D9EEFB 0%, var(--vincey-field) 62%);
+}
+@media (min-width: 960px) {
+  .hero { min-height: min(880px, 100svh); display: grid; align-content: center; }
+  .hero-grid { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(24px, 3vw, 48px); }
+}
+.hero .hero-title {
+  font-size: clamp(2.5rem, 5.1vw, 4.875rem); line-height: 1.02; letter-spacing: -.01em;
+  max-width: 11ch; text-wrap: balance;
+}
+.hero-mark { position: relative; display: inline-block; white-space: nowrap; isolation: isolate; }
+.hero-mark svg {
+  position: absolute; z-index: -1; left: -2%; bottom: .02em; width: 104%; height: .3em;
+  fill: none; stroke: var(--sun); stroke-width: 9; stroke-linecap: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mark path { stroke-dasharray: 320; stroke-dashoffset: 320; animation: draw 1.1s .5s var(--spring) forwards; }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.hero-tag { font-size: clamp(1.5rem, 2.3vw, 2rem); }
+
+.hero-duckline { display: flex; align-items: center; gap: 12px; }
+.hero-faces { display: inline-flex; flex: none; }
+.hero-faces img {
+  width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 12%;
+  background: var(--bg); border: 2px solid var(--ink); margin-left: -10px;
+  box-shadow: 0 0 0 3px var(--vincey-field);
+}
+.hero-faces img:first-child { margin-left: 0; }
+.hero-lines p + p { padding-left: calc(40px * 3 - 20px + 12px); }
+
+/* the stage: bigger, with clouds, sparkles and a rippling pond */
+@media (min-width: 960px) { .hero-stage { aspect-ratio: 1.02; margin-right: -2%; } }
+.hero-sun { inset: 2% 8% 20%; }
+.hero-cloud {
+  position: absolute; z-index: 0; height: 9%; aspect-ratio: 3.2;
+  background: #fff; border-radius: 999px; opacity: .92;
+}
+.hero-cloud::before, .hero-cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+.hero-cloud::before { width: 46%; aspect-ratio: 1; left: 14%; bottom: 30%; }
+.hero-cloud::after { width: 34%; aspect-ratio: 1; right: 16%; bottom: 36%; }
+.hc-1 { top: 14%; left: -4%; }
+.hc-2 { top: 30%; right: -6%; height: 6.5%; opacity: .8; }
+@media (prefers-reduced-motion: no-preference) {
+  .hc-1 { animation: drift 14s ease-in-out infinite alternate; }
+  .hc-2 { animation: drift 18s ease-in-out -6s infinite alternate-reverse; }
+}
+@keyframes drift { to { translate: 26px 0; } }
+.hero-pond { overflow: hidden; background: linear-gradient(180deg, #8ECDF0, var(--sky-soft)); }
+.hero-pond i {
+  position: absolute; left: 50%; top: 50%; width: 40%; height: 40%; translate: -50% -50%;
+  border: 2px solid rgba(255, 255, 255, .9); border-radius: 50%; opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pond i { animation: ripple 3.6s ease-out infinite; }
+  .hero-pond i + i { animation-delay: 1.8s; }
+}
+@keyframes ripple { 0% { opacity: .9; scale: .4; } 100% { opacity: 0; scale: 2.4; } }
+.hero-spark { position: absolute; z-index: 5; width: clamp(18px, 2vw, 28px); height: auto; aspect-ratio: 1; fill: var(--ink); }
+.hs-1 { top: 18%; left: 22%; fill: var(--sun); filter: drop-shadow(0 0 1px var(--ink)); }
+.hs-2 { top: 8%; left: 60%; width: clamp(14px, 1.4vw, 20px); }
+.hs-3 { top: 44%; right: 6%; fill: var(--chichi-soft); filter: drop-shadow(0 0 1px var(--ink)); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-spark { animation: twinkle 2.8s ease-in-out infinite; }
+  .hs-2 { animation-delay: -1s; } .hs-3 { animation-delay: -1.8s; }
+}
+@keyframes twinkle { 0%, 100% { scale: 1; rotate: 0deg; } 50% { scale: .7; rotate: 20deg; } }
+.hero-burst { top: 6%; right: 6%; }
+
+@media (max-width: 959px) {
+  .hero-faces img { width: 34px; height: 34px; }
+  .hero-lines p + p { padding-left: 0; }
+}
+
+/* ---- duck finder: Goosey's art has more air around it, so it gets a lift ---- */
+[data-finder][data-duck="goosey"] .finder-art { scale: 1.28; }
+[data-finder][data-duck="chi-chi"] .finder-art { scale: 1.04; }
+
+/* ---- The First Flock: two balanced halves, the card fills its side ----------- */
+.flock { padding: clamp(32px, 4.6vw, 64px) clamp(24px, 5vw, 72px); align-items: center; }
+@media (min-width: 960px) {
+  .flock { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); }
+}
+.flock::before {
+  /* a soft spotlight behind the card, and a sprinkle of stars across the band */
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background:
+    radial-gradient(40% 60% at 76% 50%, rgba(255, 224, 102, .16), transparent 70%),
+    radial-gradient(circle, rgba(255, 255, 255, .18) 1.2px, transparent 1.6px) 0 0 / 26px 26px;
+}
+.flock h2 { font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.04; }
+.flock .lead { max-width: 36ch; }
+.flock-perks { gap: 10px; margin-top: 22px; width: 100%; max-width: 440px; }
+.flock-perks li {
+  padding: 10px 14px 10px 10px; border-radius: 16px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14);
+  font-size: 1rem;
+}
+.flock-perks .ic { width: 36px; height: 36px; border-radius: 10px; }
+.flock .rband-ctas { margin-top: 26px; }
+
+.flock-art { aspect-ratio: auto; min-height: clamp(360px, 34vw, 470px); max-width: 560px; }
+.flock-card { width: min(360px, 68%); rotate: -4deg; }
+.fc-row { gap: 10px; }
+.fc-face { width: 58px; height: 58px; }
+.flock .fd { width: 26%; bottom: 2%; z-index: 2; }
+.flock .fd-1 { left: 0; rotate: -8deg; }
+.flock .fd-2 { width: 22%; left: 6%; top: 4%; bottom: auto; rotate: -10deg; z-index: 0; }
+.flock .fd-3 { right: 0; width: 25%; rotate: 8deg; }
+@media (max-width: 959px) {
+  .flock-art { min-height: 0; padding-block: 28px 64px; justify-self: stretch; max-width: none; }
+}
+@media (max-width: 600px) {
+  .flock-card { width: 78%; }
+  .flock .fd { width: 26%; }
+  .flock .fd-2 { width: 20%; left: 2%; top: 0; }
+}
+.hero .hero-title { max-width: none; }
+@media (min-width: 960px) { .hero .hero-title { max-width: 15ch; } }
+.hero-kicker { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.hero-lines p + p { padding-left: 0; }
+.wild-head { align-items: center; }
 </style>
 </head>
 <body>

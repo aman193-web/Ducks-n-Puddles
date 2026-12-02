@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Edu+QLD+Beginner:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/Bangbang-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/theme.css?v=10">
+  <link rel="stylesheet" href="assets/theme.css?v=11">
 </head>
 <body>
 <!-- icon sprite (Phosphor, regular) — snippets/icon-*.liquid in the theme -->
@@ -125,8 +125,8 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="sticker">The first collection</span>
-        <h1 id="hero-title" class="d d-hero hero-title">Their New Favorite Water Bottle.</h1>
+        <div class="hero-kicker"><span class="sticker">The first collection</span><span class="hero-faces" aria-hidden="true"><img src="assets/img/vincey-idle-420.webp" alt="" style="--bg:var(--vincey-soft)"><img src="assets/img/chichi-idle-420.webp" alt="" style="--bg:var(--chichi-soft)"><img src="assets/img/goosey-idle-420.webp" alt="" style="--bg:var(--goosey-soft)"></span></div>
+        <h1 id="hero-title" class="d d-hero hero-title">Their New Favorite <span class="hero-mark">Water Bottle.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 60 4, 120 4, 170 10 S 260 16, 296 6"/></svg></span></h1>
         <p class="hand hero-tag">A Friend for Every Adventure.</p>
         <div class="hero-lines">
           <p>Three lovable ducks. Three big personalities.</p>
@@ -144,7 +144,12 @@
       <div class="hero-media">
         <div class="hero-stage" aria-label="The Vincey, Chi Chi and Goosey bottles with their three ducks" role="img">
           <span class="hero-sun" aria-hidden="true"></span>
-          <span class="hero-pond" aria-hidden="true"></span>
+          <span class="hero-cloud hc-1" aria-hidden="true"></span>
+          <span class="hero-cloud hc-2" aria-hidden="true"></span>
+          <span class="hero-pond" aria-hidden="true"><i></i><i></i></span>
+          <svg class="hero-spark hs-1" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          <svg class="hero-spark hs-2" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          <svg class="hero-spark hs-3" aria-hidden="true"><use href="#i-sparkle"/></svg>
           <span class="hero-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="burst hero-burst" aria-hidden="true">$1 to reserve</span>
           <img class="hb hb-l" src="assets/img/vincey-621.webp" alt="" width="621" height="1393">
@@ -374,7 +379,7 @@
   <section class="wild" id="wild" aria-label="The ducks out in the world">
     <div class="wrap">
       <div class="wild-head">
-        <h2 class="d d-lg">Big adventures. Little friends.</h2>
+        <h2 class="d d-xl">Big adventures. Little friends.</h2>
         <div class="wild-controls" aria-hidden="true">
           <button type="button" class="wild-arrow" data-rail-step="-1" tabindex="-1"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg></button>
           <button type="button" class="wild-arrow" data-rail-step="1" tabindex="-1"><svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></svg></button>
@@ -464,6 +469,7 @@
             <span class="fc-stamp">$1</span>
           </div>
           <img class="fd fd-1" src="assets/img/vincey-wink-520.webp" alt="">
+          <img class="fd fd-2" src="assets/img/chichi-wave-680.webp" alt="">
           <img class="fd fd-3" src="assets/img/goosey-cheer-600.webp" alt="">
         </div>
       </div>
