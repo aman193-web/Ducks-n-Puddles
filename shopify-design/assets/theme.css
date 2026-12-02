@@ -2058,3 +2058,38 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
 .hero-kicker { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .hero-lines p + p { padding-left: 0; }
 .wild-head { align-items: center; }
+
+/* ---- hero, round 3: calmer stage, matched ducks, tighter lines --------------- */
+.hero .hero-title { line-height: .98; }
+.hero-tag { margin-top: 10px; }
+.hero-lines { gap: 0; margin-top: 14px; }
+.hero-lines p { line-height: 1.4; }
+.hero-act { margin-top: 24px; gap: 14px; }
+
+/* the bottles stand at the back of the pond, the three ducks in a row in front,
+   each drawn to the same height (the art files have different amounts of air) */
+.hb { bottom: 15%; }
+.hb-l, .hb-r { bottom: 17%; }
+.hb-c { width: 28%; left: 36%; }
+.hb-l, .hb-r { width: 24%; }
+.hb-l { left: 15%; }
+.hb-r { right: 15%; }
+.hero-pond { bottom: 3%; height: 22%; left: 4%; right: 4%; }
+.hd { bottom: 3%; rotate: 0deg; z-index: 5; }
+.hd-l { width: 19%; left: 6%; rotate: -4deg; }
+.hd-c { width: 18%; left: 41%; rotate: 0deg; }
+.hd-r { width: 25%; right: 3%; rotate: 4deg; }
+
+/* ---- the Quack Pack: the picture gets room inside its box -------------------- */
+@media (min-width: 860px) {
+  .qpack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); padding: clamp(32px, 3.6vw, 52px) clamp(32px, 4.4vw, 64px); }
+}
+.qpack-art { width: 100%; max-width: 480px; justify-self: center; padding: 28px 8px 4px; }
+.qpack-art .puddle { left: 6%; right: 6%; bottom: 0; height: 18%; }
+.qpack-burst { top: 0; left: 0; }
+.qpack-copy { gap: 12px; }
+.qpack-copy .btn { margin-top: 12px; }
+.hb, .hb-l, .hb-r { bottom: 20%; }
+.hb-c { bottom: 19%; }
+.hero-pond { height: 24%; }
+.qpack-burst { top: -4px; left: -12px; }
