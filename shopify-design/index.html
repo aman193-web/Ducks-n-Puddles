@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Edu+QLD+Beginner:wght@400;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/Bangbang-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/theme.css?v=7">
+  <link rel="stylesheet" href="assets/theme.css?v=8">
 </head>
 <body>
 <!-- icon sprite (Phosphor, regular) — snippets/icon-*.liquid in the theme -->
@@ -132,9 +132,12 @@
           <p>Three lovable ducks. Three big personalities.</p>
           <p>A water bottle and a little friend, all in one.</p>
         </div>
-        <p class="hero-price">Reserve yours for just $1.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-lg" href="reserve.html" style="--bg:var(--sun)" data-sticky-anchor><span>Reserve Your Duck</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+        <div class="hero-act">
+          <p class="hero-price">Reserve yours for just $1.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-lg" href="reserve.html" style="--bg:var(--sun)" data-sticky-anchor><span>Reserve Your Duck</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
+            <a class="link hero-how" href="#how">How it works <svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+          </div>
         </div>
       </div>
 
@@ -142,6 +145,8 @@
         <div class="hero-stage" aria-label="The Vincey, Chi Chi and Goosey bottles with their three ducks" role="img">
           <span class="hero-sun" aria-hidden="true"></span>
           <span class="hero-pond" aria-hidden="true"></span>
+          <span class="hero-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="burst hero-burst" aria-hidden="true">$1 to reserve</span>
           <img class="hb hb-l" src="assets/img/vincey-621.webp" alt="" width="621" height="1393">
           <img class="hb hb-c" src="assets/img/chichi-621.webp" alt="" width="621" height="1393" fetchpriority="high">
           <img class="hb hb-r" src="assets/img/goosey-621.webp" alt="" width="621" height="1393">
@@ -206,6 +211,7 @@
 
       <div class="loop" data-loop>
         <div class="loop-stage">
+          <span class="loop-label mono" aria-hidden="true">2-in-1</span>
           <figure class="loop-frame is-on" data-frame="0">
             <img src="assets/img/chichi-621.webp" alt="The Chi Chi bottle with its silicone Puddle on" loading="lazy">
           </figure>
@@ -216,16 +222,19 @@
             <img src="assets/img/puddle-snacks-640.webp" alt="The Puddle full of snacks" loading="lazy">
           </figure>
         </div>
-        <ol class="loop-steps">
-          <li class="is-on" data-step="0"><button type="button"><span class="n">1</span>It holds the drink</button></li>
-          <li data-step="1"><button type="button"><span class="n">2</span>Slide the Puddle off</button></li>
-          <li data-step="2"><button type="button"><span class="n">3</span>It holds the snack</button></li>
-        </ol>
-        <!-- A real moment beside the illustration: the client's own photo of
-             the Puddle off the bottle (sample sleeve — see README). -->
-        <figure class="loop-photo">
-          <img src="assets/img/puddle-off-photo-720.webp" alt="A child holding the Puddle, with the bottle beside her" loading="lazy">
-        </figure>
+        <div class="loop-side">
+          <ol class="loop-steps">
+            <li class="is-on" data-step="0"><button type="button"><span class="n">1</span><span class="t">It holds the drink</span><span class="bar" aria-hidden="true"></span></button></li>
+            <li data-step="1"><button type="button"><span class="n">2</span><span class="t">Slide the Puddle off</span><span class="bar" aria-hidden="true"></span></button></li>
+            <li data-step="2"><button type="button"><span class="n">3</span><span class="t">It holds the snack</span><span class="bar" aria-hidden="true"></span></button></li>
+          </ol>
+          <!-- A real moment beside the illustration: the client's own photo of
+               the Puddle off the bottle (sample sleeve — see README). -->
+          <figure class="loop-photo">
+            <img src="assets/img/puddle-off-photo-720.webp" alt="A child holding the Puddle, with the bottle beside her" loading="lazy">
+            <figcaption class="hand">Off the bottle, in real life.</figcaption>
+          </figure>
+        </div>
       </div>
 
       <ul class="icons6" data-tbc="Confirm the product specs and claims before launch">
@@ -298,6 +307,7 @@
       <!-- THE ORIGINAL QUACK PACK — the bundle, as a band of its own -->
       <div class="qpack" id="p-trio">
         <div class="qpack-art">
+          <span class="burst qpack-burst" aria-hidden="true">All 3!</span>
           <span class="puddle"></span>
           <img src="assets/img/trio-1046.webp" alt="All three bottles together: Vincey, Chi Chi and Goosey" width="1046" height="696" loading="lazy">
         </div>
@@ -314,7 +324,8 @@
   <!-- ====================================================================
        DUCK FINDER  ·  custom section "duck-finder" — optional, one question
        ==================================================================== -->
-  <section class="section" id="finder" style="padding-top:0" aria-labelledby="finder-title">
+  <section class="section finder-band" id="finder" aria-labelledby="finder-title">
+    <svg class="wave wave-top" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q40 4 80 24 T160 24 T240 24 T320 24 T400 24 T480 24 T560 24 T640 24 T720 24 T800 24 T880 24 T960 24 T1040 24 T1120 24 T1200 24 T1280 24 T1360 24 T1440 24 V48 H0 Z"/></svg>
     <div class="wrap">
       <div class="sec-head center">
         <span class="sticker">Duck finder</span>
@@ -352,6 +363,7 @@
         </div>
       </div>
     </div>
+    <svg class="wave wave-bottom" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q40 4 80 24 T160 24 T240 24 T320 24 T400 24 T480 24 T560 24 T640 24 T720 24 T800 24 T880 24 T960 24 T1040 24 T1120 24 T1200 24 T1280 24 T1360 24 T1440 24 V48 H0 Z"/></svg>
   </section>
 
   <!-- ====================================================================
@@ -437,9 +449,20 @@
           </div>
         </div>
         <div class="rband-media flock-art" aria-hidden="true">
-          <span class="flock-pond"></span>
+          <!-- a founding-member card: decorative, no number or perk on it -->
+          <div class="flock-card">
+            <span class="fc-punch"></span>
+            <img class="fc-logo" src="assets/img/logo-mark-240.webp" alt="">
+            <span class="fc-kicker mono">Founding member</span>
+            <span class="fc-name d">The First Flock</span>
+            <span class="fc-row">
+              <span class="fc-face" style="--bg:var(--vincey-soft)"><img src="assets/img/vincey-idle-420.webp" alt=""></span>
+              <span class="fc-face" style="--bg:var(--chichi-soft)"><img src="assets/img/chichi-idle-420.webp" alt=""></span>
+              <span class="fc-face" style="--bg:var(--goosey-soft)"><img src="assets/img/goosey-idle-420.webp" alt=""></span>
+            </span>
+            <span class="fc-stamp">$1</span>
+          </div>
           <img class="fd fd-1" src="assets/img/vincey-wink-520.webp" alt="">
-          <img class="fd fd-2" src="assets/img/chichi-wave-680.webp" alt="">
           <img class="fd fd-3" src="assets/img/goosey-cheer-600.webp" alt="">
         </div>
       </div>
@@ -481,6 +504,7 @@
         <span class="sticker">Good questions</span>
         <h2 id="faq-title" class="d d-xl">Before you reserve.</h2>
         <p class="lead">Still curious? <a href="mailto:team@ducksnpuddles.com">team@ducksnpuddles.com</a></p>
+        <img class="faq-duck" src="assets/img/goosey-cheer-600.webp" alt="" loading="lazy">
       </div>
       <div class="acc">
         <details open>
@@ -532,7 +556,13 @@
        ==================================================================== -->
   <section class="section final" aria-labelledby="final-title">
     <div class="wrap final-inner">
-      <img class="final-ducks" src="assets/img/trio-walk-560.webp" alt="" loading="lazy">
+      <span class="final-sun" aria-hidden="true"></span>
+      <div class="final-art" aria-hidden="true">
+        <img class="fb fb-l" src="assets/img/vincey-621.webp" alt="" loading="lazy">
+        <img class="fb fb-c" src="assets/img/chichi-621.webp" alt="" loading="lazy">
+        <img class="fb fb-r" src="assets/img/goosey-621.webp" alt="" loading="lazy">
+        <img class="final-ducks" src="assets/img/trio-walk-560.webp" alt="" loading="lazy">
+      </div>
       <h2 id="final-title" class="d d-xl">Which duck will be theirs?</h2>
       <p class="final-price">Reserve yours for just $1.</p>
       <a class="btn btn-lg" href="reserve.html" style="--bg:var(--sun)"><span>Reserve Your Duck</span><span class="btn-badge" aria-hidden="true"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></a>
@@ -631,6 +661,6 @@
   <a class="btn btn-sm btn-plain" href="reserve.html" style="--bg:var(--sun)">Reserve</a>
 </div>
 
-<script src="assets/theme.js?v=7" defer></script>
+<script src="assets/theme.js?v=8" defer></script>
 </body>
 </html>
