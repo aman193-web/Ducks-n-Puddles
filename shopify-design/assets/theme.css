@@ -2093,3 +2093,32 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
 .hb-c { bottom: 19%; }
 .hero-pond { height: 24%; }
 .qpack-burst { top: -4px; left: -12px; }
+
+/* ---- How It Works, step 1: one duck at a time, sliding through all three ---- */
+.how-step .how-ducks {
+  position: relative; display: block; overflow: hidden;
+  padding: 0; border-radius: 50%; background: var(--vincey-soft);
+}
+.how-step .how-ducks img {
+  position: absolute; left: 14%; top: 12%; width: 72%; height: 76%; margin: 0;
+  object-fit: contain; translate: 120% 0;
+}
+.how-step .how-ducks img:first-child { translate: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .how-step .how-ducks { animation: duckfield 7.5s steps(1) infinite; }
+  .how-step .how-ducks img { animation: duckslide 7.5s var(--spring) infinite; }
+  .how-step .how-ducks img:nth-child(1) { animation-delay: -.5s; }
+  .how-step .how-ducks img:nth-child(2) { animation-delay: 2s; }
+  .how-step .how-ducks img:nth-child(3) { animation-delay: 4.5s; }
+}
+@keyframes duckslide {
+  0% { translate: 120% 0; rotate: 12deg; }
+  7% { translate: 0 0; rotate: 0deg; }
+  30% { translate: 0 0; rotate: 0deg; }
+  37%, 100% { translate: -120% 0; rotate: -12deg; }
+}
+@keyframes duckfield {
+  0% { background: var(--vincey-soft); }
+  33.3% { background: var(--chichi-soft); }
+  66.6% { background: var(--goosey-soft); }
+}
