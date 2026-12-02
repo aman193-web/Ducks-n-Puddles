@@ -2359,6 +2359,32 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
 @media (max-width: 600px) and (min-height: 800px) {
   .hero-stage { max-width: 420px; aspect-ratio: 1.12; }
 }
+
+/* =============================================================================
+   RESERVE PAGE — Step 1 picker: all four options, compact, in one row
+   (2 x 2 on small phones). The Quack Pack is a choice like the ducks.
+   ============================================================================= */
+.ducks-pick { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.dpick .box { position: relative; height: 100%; padding: 10px 6px 10px; align-content: start; border-radius: 16px; }
+.dpick img { width: 60px; height: 60px; }
+.dpick b { font-size: 1.25rem; margin-top: 2px; }
+.dpick small { font-size: .8125rem; line-height: 1.15; text-wrap: balance; }
+.dpick input:checked + .box::after { top: 6px; right: 6px; width: 18px; height: 18px; background-size: 11px; }
+.dpick-pack img { width: 76px; object-fit: contain; }
+.dpick-burst {
+  position: absolute; top: -9px; left: -6px; z-index: 1;
+  padding: 2px 7px; border: var(--border); border-radius: var(--r-pill);
+  background: var(--chichi-soft); font-size: 10px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase;
+  rotate: -8deg;
+}
+@media (max-width: 480px) {
+  .ducks-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dpick .box { grid-template-columns: 52px minmax(0, 1fr); justify-items: start; text-align: left; column-gap: 8px; row-gap: 0; padding: 8px 10px; align-items: center; }
+  .dpick img { grid-row: 1 / span 2; width: 52px; height: 52px; }
+  .dpick-pack img { width: 52px; }
+  .dpick b { font-size: 1.125rem; margin: 0; align-self: end; }
+  .dpick small { align-self: start; font-size: .75rem; }
+}
 </style>
 </head>
 <body>
@@ -2547,19 +2573,20 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
             <div class="ducks-pick" role="radiogroup" aria-labelledby="pick-label">
               <label class="dpick" style="--p-field:var(--vincey-field)">
                 <input type="radio" name="duck" value="vincey" checked>
-                <span class="box"><img data-inline-src="vincey-idle-420.webp" alt=""><b>Vincey</b><small>The Calm Companion</small></span>
+                <span class="box"><img data-inline-src="vincey-idle-420.webp" alt=""><b>Vincey</b><small>Calm + Gentle</small></span>
               </label>
               <label class="dpick" style="--p-field:var(--chichi-field)">
                 <input type="radio" name="duck" value="chi-chi">
-                <span class="box"><img data-inline-src="chichi-idle-420.webp" alt=""><b>Chi Chi</b><small>The Brave Spark</small></span>
+                <span class="box"><img data-inline-src="chichi-idle-420.webp" alt=""><b>Chi Chi</b><small>Bold + Brave</small></span>
               </label>
               <label class="dpick" style="--p-field:var(--goosey-field)">
                 <input type="radio" name="duck" value="goosey">
-                <span class="box"><img data-inline-src="goosey-idle-420.webp" alt=""><b>Goosey</b><small>The Sunshine Friend</small></span>
+                <span class="box"><img data-inline-src="goosey-idle-420.webp" alt=""><b>Goosey</b><small>Optimistic + Comforting</small></span>
               </label>
-            </div>
-            <div class="dpick-alt" role="radiogroup" aria-label="Other options">
-              <label><input type="radio" name="duck" value="trio"><span><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Quack Pack</span></label>
+              <label class="dpick dpick-pack" style="--p-field:#FFF1C9">
+                <input type="radio" name="duck" value="trio">
+                <span class="box"><span class="dpick-burst" aria-hidden="true">All 3!</span><img data-inline-src="trio-walk-560.webp" alt=""><b>Quack Pack</b><small>Can’t choose just one?</small></span>
+              </label>
             </div>
           </div>
 

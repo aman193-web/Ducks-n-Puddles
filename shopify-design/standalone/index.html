@@ -2359,6 +2359,32 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
 @media (max-width: 600px) and (min-height: 800px) {
   .hero-stage { max-width: 420px; aspect-ratio: 1.12; }
 }
+
+/* =============================================================================
+   RESERVE PAGE — Step 1 picker: all four options, compact, in one row
+   (2 x 2 on small phones). The Quack Pack is a choice like the ducks.
+   ============================================================================= */
+.ducks-pick { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.dpick .box { position: relative; height: 100%; padding: 10px 6px 10px; align-content: start; border-radius: 16px; }
+.dpick img { width: 60px; height: 60px; }
+.dpick b { font-size: 1.25rem; margin-top: 2px; }
+.dpick small { font-size: .8125rem; line-height: 1.15; text-wrap: balance; }
+.dpick input:checked + .box::after { top: 6px; right: 6px; width: 18px; height: 18px; background-size: 11px; }
+.dpick-pack img { width: 76px; object-fit: contain; }
+.dpick-burst {
+  position: absolute; top: -9px; left: -6px; z-index: 1;
+  padding: 2px 7px; border: var(--border); border-radius: var(--r-pill);
+  background: var(--chichi-soft); font-size: 10px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase;
+  rotate: -8deg;
+}
+@media (max-width: 480px) {
+  .ducks-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dpick .box { grid-template-columns: 52px minmax(0, 1fr); justify-items: start; text-align: left; column-gap: 8px; row-gap: 0; padding: 8px 10px; align-items: center; }
+  .dpick img { grid-row: 1 / span 2; width: 52px; height: 52px; }
+  .dpick-pack img { width: 52px; }
+  .dpick b { font-size: 1.125rem; margin: 0; align-self: end; }
+  .dpick small { align-self: start; font-size: .75rem; }
+}
 </style>
 </head>
 <body>
