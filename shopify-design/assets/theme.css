@@ -2166,3 +2166,30 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
 }
 .hero-act .hero-ctas { gap: 26px; }
 [data-finder][data-duck="goosey"] .finder-art { scale: 1.32; transform-origin: 50% 60%; }
+
+/* First Flock card: no face row; the same card size, its content centred */
+.flock-card { padding: 64px 22px 62px; }
+@media (max-width: 600px) { .flock-card { padding: 60px 16px 58px; } }
+
+/* Final call: bigger bottles rising above the walking ducks */
+.final-art { width: min(600px, 92vw); aspect-ratio: 1.3; }
+.fb { bottom: 9%; }
+.fb-c { width: 30%; left: 35%; }
+.fb-l { width: 26%; left: 13%; }
+.fb-r { width: 26%; right: 13%; }
+.final-art .final-ducks { width: 42%; left: 29%; bottom: -5%; }
+.final-art::after { left: 6%; right: 6%; height: 14%; }
+.final-sun { top: calc(min(600px, 92vw) / 2.6 - min(760px, 92vw) / 2); }
+
+/* Buttons: the label keeps a clear gap from the arrow badge at every size
+   (badge width + its inset + ~20px of air). */
+.btn { padding-right: 74px; }
+.btn-sm { padding-right: 62px; }
+.btn-lg { padding-right: 84px; padding-left: 30px; }
+.btn-plain { padding-right: 26px; }
+.btn-sm.btn-plain { padding-right: 18px; }
+/* the final call's price matches the hero's highlighted line */
+.final-price {
+  background: linear-gradient(transparent 58%, var(--sun-soft) 58%, var(--sun-soft) 92%, transparent 92%);
+  border-radius: 0; padding: 0 4px;
+}
