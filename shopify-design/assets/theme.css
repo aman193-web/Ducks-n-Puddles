@@ -2126,3 +2126,19 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
 @media (min-width: 860px) {
   .qpack { grid-template-columns: minmax(0, 480px) max-content; justify-content: center; }
 }
+/* hero pond, flatter and seen from lower down; bottles stand at its back edge */
+.hero-pond { bottom: 4%; height: 12%; left: 6%; right: 6%; rotate: -2deg; }
+.hb, .hb-l, .hb-r { bottom: 11%; }
+.hb-c { bottom: 10%; }
+.hd { bottom: 2%; }
+.hd-l { width: 17%; left: 9%; }
+.hd-c { width: 16%; left: 42%; }
+.hd-r { width: 22%; right: 6%; }
+.hero-pond { bottom: -1%; }
+.hb, .hb-l, .hb-r { bottom: 8%; }
+.hb-c { bottom: 7%; }
+.hd { bottom: -5%; }
+.hd-c { width: 15%; left: 42.5%; }
+@media (max-width: 959px) { .hero-stage { margin-bottom: 6%; } }
+.hd-l { width: 16%; left: 10%; }
+.hd-r { width: 20.7%; right: 7%; }
