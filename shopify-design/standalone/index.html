@@ -2349,6 +2349,16 @@ body.review .tbc-flash { animation: flash 1.2s ease 2; }
   [data-finder][data-duck="goosey"] .finder-art { scale: 1.22; transform-origin: 50% 85%; }
 }
 @media (max-width: 760px) { [data-finder][data-duck="goosey"] .finder-art { scale: 1; } }
+/* Hero on phones fills the screen; spare height goes around the bottles. */
+@media (max-width: 600px) {
+  .hero { min-height: 100svh; display: flex; flex-direction: column; }
+  .hero-grid { flex: 1; }
+  .hero-stage { margin-block: auto; }
+  .hero-lines { margin-bottom: 8px; }
+}
+@media (max-width: 600px) and (min-height: 800px) {
+  .hero-stage { max-width: 420px; aspect-ratio: 1.12; }
+}
 </style>
 </head>
 <body>
